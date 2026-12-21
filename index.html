@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0b2a1b">
 <title>Operación Panetón 🎄 Misión ultrasecreta familiar</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
  --noche:#0b2a1b;--pino:#124d31;--rojo:#d7263d;--rojo2:#9e1428;--oro:#ffc53d;--oro2:#c9900a;
@@ -14,7 +16,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
+body{margin:0;font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
  background:radial-gradient(1200px 600px at 50% -10%,#1f6b45 0%,transparent 60%),linear-gradient(180deg,var(--noche) 0%,#0f3b26 50%,#5a1220 100%);background-attachment:fixed}
 body.disco{animation:disco 1s linear infinite}
 @keyframes disco{to{filter:hue-rotate(360deg)}}
@@ -248,6 +250,40 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
 @keyframes volar{0%{left:-280px}25%{transform:translateY(-30px)}50%{transform:translateY(10px)}75%{transform:translateY(-25px)}100%{left:110vw}}
 
 .dock{display:none}
+/* ===== Look navideño ===== */
+.navi{font-family:"Mountains of Christmas","Nunito",cursive;letter-spacing:.5px}
+#splash h1,.marca b,.hero h2,.reglas h3,.caja h2,.card h3,.arbol-caja h3,.paso h3{font-family:"Mountains of Christmas","Nunito",cursive;letter-spacing:.3px}
+.card h3 small{font-family:"Nunito",sans-serif}
+#cielo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#cielo i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:titila 3s ease-in-out infinite}
+@keyframes titila{50%{opacity:.15;transform:scale(.6)}}
+#luna{position:absolute;top:70px;right:8%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#fde68a 60%,#f5c84a);box-shadow:0 0 40px 12px #fde68a55}
+#luna::after{content:"";position:absolute;top:18px;left:22px;width:12px;height:12px;border-radius:50%;background:#f1d27a66;box-shadow:22px 14px 0 -2px #f1d27a55,6px 30px 0 -3px #f1d27a55}
+@media (max-width:700px){#luna{display:none}}
+#cerros{position:fixed;left:0;right:0;bottom:-2px;width:100%;height:170px;z-index:0;pointer-events:none}
+.campana{display:inline-block;transform-origin:top center;animation:campanear 1.6s ease-in-out infinite}
+@keyframes campanear{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.guirnalda{height:26px;margin:18px -14px 10px;background:radial-gradient(circle at 12px 18px,#ff4d5e 5px,transparent 6px) 0 0/48px 26px,radial-gradient(circle at 36px 18px,var(--oro) 5px,transparent 6px) 0 0/48px 26px,radial-gradient(ellipse at 24px -6px,transparent 18px,#1d6b3f 19px,#1d6b3f 24px,transparent 25px) 0 0/48px 26px}
+/* Tarjetas envueltas como regalo */
+.card{border:3px solid #fff;background:linear-gradient(90deg,transparent calc(50% - 7px),#d7263d14 calc(50% - 7px),#d7263d14 calc(50% + 7px),transparent calc(50% + 7px)),var(--papel)}
+.card .lazo{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:38px;filter:drop-shadow(0 3px 2px #0004);z-index:3;animation:menear 3s ease-in-out infinite}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:14px;border-radius:0 0 var(--r) var(--r);background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/22px 14px;opacity:.95}
+/* Árbol de la familia */
+.arbol-caja{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:14px;color:#fff;margin:12px auto;max-width:640px;text-align:center}
+.arbol-caja h3{margin:0;font-size:28px;color:var(--oro);text-shadow:2px 2px 0 #0006}
+.arbol-caja .sub{font-size:13.5px;opacity:.85;margin:2px 0 6px}
+#arbol{width:min(330px,88vw);display:block;margin:0 auto;overflow:visible}
+#arbol .bola{cursor:pointer;transition:transform .2s}
+#arbol .bola:hover{transform:scale(1.12)}
+#arbol .bola.si circle.b{animation:brillaB 1.6s ease-in-out infinite}
+@keyframes brillaB{50%{filter:brightness(1.35) drop-shadow(0 0 6px #fff8)}}
+#arbol .estrella{transform-origin:150px 32px;transition:fill .5s}
+#arbol .estrella.on{animation:girarE 4s linear infinite;filter:drop-shadow(0 0 10px #ffd54a)}
+@keyframes girarE{to{transform:rotate(360deg)}}
+#arbol .foco{animation:brillo 1.2s infinite alternate}
+.arbol-pie{font-size:17px;font-weight:900;margin-top:4px}
+.arbol-pie b{color:var(--oro)}
+.leyenda-a{display:flex;gap:12px;justify-content:center;font-size:12.5px;opacity:.85;margin-top:4px;flex-wrap:wrap}
 /* Reglas */
 .reglas{background:var(--papel);border-radius:var(--r);padding:14px 16px;margin:12px auto;max-width:640px;box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;overflow:hidden}
 .reglas::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:repeating-linear-gradient(180deg,var(--rojo) 0 14px,#fff 14px 28px)}
@@ -360,6 +396,8 @@ body.grande .card{animation:none}
 </style>
 </head>
 <body>
+<div id="cielo"><div id="luna"></div></div>
+<svg id="cerros" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q150 40 300 100 T600 90 T900 100 T1200 80 V170 H0Z" fill="#dbeafe" opacity=".35"/><path d="M0 130 Q200 70 420 125 T820 120 T1200 110 V170 H0Z" fill="#f8fafc" opacity=".55"/><g fill="#0b3b24" opacity=".55"><path d="M120 128 l14 -34 l14 34z"/><path d="M160 132 l10 -24 l10 24z"/><path d="M980 122 l16 -40 l16 40z"/><path d="M1030 126 l11 -28 l11 28z"/><path d="M560 128 l12 -30 l12 30z"/></g></svg>
 <canvas id="nieve"></canvas>
 <div id="trineo">🦌🦌🦌🛷🎅</div>
 
@@ -372,7 +410,7 @@ body.grande .card{animation:none}
   <p>Tu misión, si decides aceptarla: <b>regalar 1 de las 3 opciones</b> de tu persona, entre <b>S/ 20 y S/ 50</b>. 🕵️🎁</p>
   <button class="b-oro" id="aceptar">🎄 Acepto la misión</button><br>
   <button class="b-vidrio" id="aceptarGrande" style="margin-top:12px;font-size:16px;padding:11px 18px">👓 Entrar con letra grande</button>
-  <div class="cargando">🎵 Con música navideña · se quita arriba con el botón 🎵</div>
+  <div class="cargando">🎵 Con villancicos · se quita arriba con 🎵 · ⏭ cambia de canción</div>
   <div class="cargando" id="cargando">Cargando expedientes…</div>
  </div>
 </div>
@@ -388,20 +426,23 @@ body.grande .card{animation:none}
    <button class="chip-yo" id="chipYo" onclick="abrirRegistro()">👤 ¿Quién eres?</button>
    <button class="icono b-vidrio" id="btnLetra" onclick="toggleLetra()" title="Letra grande" style="font-size:15px;font-weight:900">Aa</button>
    <button class="icono b-vidrio" id="btnMusica" onclick="toggleMusica()" title="Música">🎵</button>
-   <button class="icono b-vidrio" id="btnSonido" onclick="toggleSonido()" title="Sonido">🔊</button>
+   <button class="icono b-vidrio" id="btnOtra" onclick="otroVillancico()" title="Otro villancico" style="display:none">⏭</button>
   </div>
  </div>
 
  <div class="hero">
-  <h2>Faltan para abrir regalos <span>🎁</span></h2>
+  <h2><span class="campana">🔔</span> ¡Feliz Navidad, familia! <span class="campana" style="animation-delay:-.8s">🔔</span></h2><div style="opacity:.85;font-size:14px;margin-top:2px">Faltan para Nochebuena 🎄</div>
   <div class="cuenta" id="cuenta"></div>
  </div>
 
- <div class="mision">
-  <div class="mision-top"><span>🎯 Progreso de la misión</span><b id="pct">0%</b></div>
-  <div class="barra-m"><i id="prog" style="width:0"></i><span class="trineo-mini" id="trMini" style="left:0">🛷</span></div>
+ <section class="arbol-caja mision">
+  <h3>🎄 El árbol de la familia</h3>
+  <div class="sub">Cada bolita es alguien. Se ilumina cuando ya tiene regalo ✨</div>
+  <svg id="arbol" viewBox="0 0 300 330"></svg>
+  <div class="arbol-pie" id="arbolPie"></div>
+  <div class="leyenda-a"><span>✨ Brilla = ya tiene regalo</span><span>⚪ Apagada = falta</span><span>❔ = falta registrarse</span></div>
   <div class="mini-stats" id="stats"></div>
- </div>
+ </section>
 
  <section class="reglas" id="reglas">
   <h3>📜 Reglas de la misión</h3>
@@ -414,6 +455,7 @@ body.grande .card{animation:none}
  </section>
  <div id="avisoYo"></div>
 
+ <div class="guirnalda"></div>
  <nav class="tabs" id="tabs">
   <button data-tab="lista" class="on">🎁 Lista</button>
   <button data-tab="juego">🎮 Jugar</button>
@@ -554,8 +596,8 @@ body.grande .card{animation:none}
 /* ================= CONFIGURACIÓN =================
    Pega aquí los datos de tu proyecto de Supabase.
    Si los dejas vacíos, funciona en "modo prueba" (solo este navegador). */
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://dnjvnzsemcqogsbqjrsm.supabase.co";
+const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_sb_publishable";
 const TOTAL_FAMILIA = 14;
 const NAVIDAD = new Date("2026-12-24T23:59:00-05:00"); // hora de Lima
 /* ================================================= */
@@ -680,7 +722,7 @@ async function cargar(silencioso){
 async function hacer(fn,msg){try{await fn();await cargar(true);if(msg)toast(msg);return true}catch(e){console.error(e);toast("😵 No se guardó: "+(e.message||"").slice(0,70));sonar("error");return false}}
 
 /* ---------- Sonidos (sintetizados, sin archivos) ---------- */
-let sonido = localStorage.getItem("panes_sonido")!=="no", AC=null;
+let sonido = localStorage.getItem("panes_musica")!=="no", AC=null;
 function ctx(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } if(AC&&AC.state==="suspended")AC.resume(); return AC }
 function tono(f,dur,cuando=0,tipo="sine",vol=.15){
  const a=ctx(); if(!a||!sonido) return; const t=a.currentTime+cuando;
@@ -703,8 +745,6 @@ function sonar(q){
   let t=0; m.forEach(([n,d])=>{campana(N[n],t);t+=d*.17});
  }
 }
-function toggleSonido(){ sonido=!sonido; localStorage.setItem("panes_sonido",sonido?"si":"no"); $("#btnSonido").textContent=sonido?"🔊":"🔇"; pintarMusica();
-if(localStorage.getItem("panes_grande")==="si") toggleLetra(true); if(sonido){ctx();sonar("pop")} }
 function hablar(t){
  if(!sonido||!("speechSynthesis" in window)) return;
  try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")); u.lang="es-PE"; u.rate=1.05; u.pitch=1.3; speechSynthesis.speak(u)}catch(e){}
@@ -745,13 +785,27 @@ function tocarCancion(){
  mus.cancion++; mus.timer=setTimeout(()=>{ if(mus.on) tocarCancion() },total+1200);
 }
 // Si subes "musica.mp3" al repo, se usa esa canción; si no, suenan las melodías de arriba.
-const PISTA=new Audio("musica.mp3"); PISTA.loop=true; PISTA.volume=.45; PISTA.preload="auto";
+const PISTA=new Audio("musica.mp3"); PISTA.loop=true; PISTA.volume=0; PISTA.preload="auto";
+// Momentos donde cantan los niños (segundos), detectados analizando la canción
+const MOMENTOS=[20,38,59.5,115.5,159,290,305,356,410.5,425,467,590.5];
+const VOL=.5; let momentoIdx=-1, fadeT=null;
+function fundido(a,ms,fin){ clearInterval(fadeT); const ini=PISTA.volume, t0=performance.now(); fadeT=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); PISTA.volume=Math.max(0,Math.min(1,ini+(a-ini)*k)); if(k>=1){clearInterval(fadeT); fin&&fin()} },40) }
+function elegirMomento(){ const prev=+localStorage.getItem("panes_momento"); let i; do{ i=Math.floor(Math.random()*MOMENTOS.length) }while(MOMENTOS.length>1 && i===prev); localStorage.setItem("panes_momento",i); momentoIdx=i; return MOMENTOS[i] }
+function saltarA(seg){ const ir=()=>{ try{PISTA.currentTime=seg}catch(e){} }; if(PISTA.readyState>=1) ir(); else PISTA.addEventListener("loadedmetadata",ir,{once:true}) }
+function otroVillancico(){
+ if(!mus.pista) return;
+ sonar("pop");
+ fundido(0,500,()=>{ momentoIdx=(momentoIdx+1+Math.floor(Math.random()*3))%MOMENTOS.length; localStorage.setItem("panes_momento",momentoIdx); saltarA(MOMENTOS[momentoIdx]); fundido(VOL,1200) });
+ toast("🎶 Otro villancico");
+}
 let pistaOk=null; PISTA.addEventListener("canplay",()=>pistaOk=true,{once:true}); PISTA.addEventListener("error",()=>pistaOk=false,{once:true});
 function iniciarMusica(){
  if(mus.on||!musica) return;
  if(pistaOk!==false){
   mus.on=true; mus.pista=true;
-  PISTA.play().then(()=>pintarMusica()).catch(()=>{ mus.on=false; mus.pista=false; if(pistaOk===false) iniciarMusica() });
+  if(momentoIdx<0) saltarA(elegirMomento());
+  PISTA.volume=0;
+  PISTA.play().then(()=>{ fundido(VOL,2000); pintarMusica() }).catch(()=>{ mus.on=false; mus.pista=false; if(pistaOk===false) iniciarMusica() });
   PISTA.addEventListener("error",()=>{ if(mus.pista){ mus.on=false; mus.pista=false; iniciarMusica() } },{once:true});
   pintarMusica(); return;
  }
@@ -761,15 +815,15 @@ function iniciarMusica(){
 }
 function pararMusica(){
  mus.on=false; clearTimeout(mus.timer);
- if(mus.pista){ PISTA.pause(); mus.pista=false; pintarMusica(); return }
+ if(mus.pista){ mus.pista=false; fundido(0,400,()=>PISTA.pause()); pintarMusica(); return }
  if(mus.gain&&AC){ const g=mus.gain; g.gain.cancelScheduledValues(AC.currentTime); g.gain.setValueAtTime(g.gain.value,AC.currentTime); g.gain.linearRampToValueAtTime(0,AC.currentTime+.4); setTimeout(()=>g.disconnect(),600) }
  mus.gain=null; pintarMusica();
 }
 function toggleMusica(){
- musica=!musica; localStorage.setItem("panes_musica",musica?"si":"no");
+ musica=!musica; sonido=musica; localStorage.setItem("panes_musica",musica?"si":"no");
  if(musica){ iniciarMusica(); toast("🎵 Música encendida") } else { pararMusica(); toast("🔇 Música apagada") }
 }
-function pintarMusica(){ const b=$("#btnMusica"); if(!b) return; b.classList.toggle("apagado",!musica); b.classList.toggle("suena",mus.on) }
+function pintarMusica(){ const b=$("#btnMusica"); if(!b) return; b.classList.toggle("apagado",!musica); b.classList.toggle("suena",mus.on); const o=$("#btnOtra"); if(o) o.style.display=(mus.on&&mus.pista)?"":"none" }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(mus.on){pararMusica();mus.pausada=true} } else if(mus.pausada&&musica){ mus.pausada=false; iniciarMusica() } });
 // si ya habían entrado antes, la música arranca con el primer toque
 document.addEventListener("pointerdown",function primero(e){ if($("#splash").classList.contains("fuera") && !e.target.closest("#btnMusica")){ iniciarMusica(); document.removeEventListener("pointerdown",primero) } });
@@ -797,13 +851,45 @@ $("#mascota").addEventListener("click",()=>{
  if(++toquesMasc>=10) logro("amigo");
 });
 
+/* ---------- Árbol de la familia ---------- */
+const POS_BOLAS=[[150,104],[126,124],[174,124],[150,150],[112,172],[188,172],[90,198],[210,198],[150,212],[78,246],[116,258],[150,264],[184,258],[222,246]];
+const COLORES=["#e11d48","#f59e0b","#2563eb","#db2777","#16a34a","#7c3aed","#ea580c","#0891b2","#dc2626","#ca8a04","#9333ea","#059669","#e11d48","#2563eb"];
+function renderArbol(conRegalo){
+ const sv=$("#arbol"), total=Math.max(TOTAL_FAMILIA,S.personas.length), todos=S.personas.length>0&&conRegalo===S.personas.length&&S.personas.length>=TOTAL_FAMILIA;
+ let h=`<defs><linearGradient id="pino" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22a35a"/><stop offset="1" stop-color="#0f5c33"/></linearGradient></defs>
+ <rect x="136" y="282" width="28" height="34" rx="4" fill="#7a4a24"/>
+ <path d="M150 52 L212 136 L88 136Z" fill="url(#pino)"/><path d="M150 96 L240 214 L60 214Z" fill="url(#pino)"/><path d="M150 160 L268 290 L32 290Z" fill="url(#pino)"/>
+ <g fill="#ffffff" opacity=".85"><path d="M88 136 Q150 150 212 136 L206 132 Q150 144 94 132Z"/><path d="M60 214 Q150 232 240 214 L232 209 Q150 225 68 209Z"/><path d="M32 290 Q150 310 268 290 L258 285 Q150 303 42 285Z"/></g>
+ <path d="M104 118 Q150 140 196 116" stroke="#ffd54a" stroke-width="2.5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
+ <path d="M80 188 Q150 214 222 186" stroke="#ffd54a" stroke-width="2.5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
+ <path d="M62 262 Q150 292 240 260" stroke="#ffd54a" stroke-width="2.5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>
+ <path class="estrella ${todos?"on":""}" d="M150 12 L158 28 L176 30 L163 42 L167 60 L150 51 L133 60 L137 42 L124 30 L142 28Z" fill="${todos?"#ffd54a":conRegalo?"#fbbf24aa":"#ffffff55"}" stroke="#fff" stroke-width="1.5"/>`;
+ for(let k=0;k<Math.min(total,POS_BOLAS.length);k++){
+  const [x,y]=POS_BOLAS[k], p=S.personas[k];
+  if(!p){ h+=`<g class="bola" onclick="abrirWizard()"><circle cx="${x}" cy="${y}" r="14" fill="#ffffff22" stroke="#ffffff88" stroke-dasharray="3 3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#fff">?</text></g>`; continue }
+  const si=S.deseos.some(d=>d.persona_id===p.id&&d.reservado_por), c=COLORES[k%COLORES.length];
+  h+=`<g class="bola ${si?"si":""}" onclick="irAPersona('${p.id}')"><title>${esc(p.nombre)}</title>
+   <line x1="${x}" y1="${y-16}" x2="${x}" y2="${y-12}" stroke="#d4d4d8" stroke-width="2"/><rect x="${x-4}" y="${y-18}" width="8" height="5" rx="1" fill="#d4d4d8"/>
+   <circle class="b" cx="${x}" cy="${y}" r="15" fill="${si?c:"#e7e5e4"}" stroke="${si?"#fff":"#a8a29e"}" stroke-width="2" opacity="${si?1:.75}"/>
+   <circle cx="${x-5}" cy="${y-5}" r="4" fill="#fff" opacity=".55"/>
+   <text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" style="${si?"":"filter:grayscale(1);opacity:.7"}">${esc(p.emoji||"🎁")}</text></g>`;
+ }
+ h+=`<g font-size="22"><text x="70" y="318">🎁</text><text x="196" y="318">🎁</text><text x="226" y="320">🎁</text></g>`;
+ sv.innerHTML=h;
+ $("#arbolPie").innerHTML=todos?"🌟 ¡Todos tienen regalo! ¡Feliz Navidad! 🌟":`<b>${conRegalo}</b> de <b>${S.personas.length}</b> ya tienen regalo`;
+}
+function irAPersona(pid){
+ irA("lista"); filtro="todos"; $$("#filtros button").forEach(x=>x.classList.toggle("on",x.dataset.f==="todos")); $("#buscar").value=""; renderLista();
+ const c=document.querySelector(`.card[data-id="${pid}"]`); if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>{c.classList.add("sacude");setTimeout(()=>c.classList.remove("sacude"),600)},500) } sonar("pop");
+}
+
 /* ---------- Pintar ---------- */
 function render(){
  const yoP=S.personas.find(p=>p.nombre===yo);
  $("#chipYo").textContent = yo?`${yoP?.emoji||"👤"} ${yo}`:"👤 ¿Quién eres?";
  const conRegalo=S.personas.filter(p=>S.deseos.some(d=>d.persona_id===p.id&&d.reservado_por)).length;
  const pct=S.personas.length?Math.round(conRegalo/S.personas.length*100):0;
- $("#prog").style.width=pct+"%"; $("#trMini").style.left=Math.max(3,pct)+"%"; $("#pct").textContent=pct+"%";
+ renderArbol(conRegalo);
  $("#stats").innerHTML=`<span>${ONLINE?"🟢 En vivo":"🟡 Modo prueba"}</span><span>👥 ${S.personas.length}/${TOTAL_FAMILIA} agentes</span><span>✅ ${conRegalo} con regalo</span><span>🎁 ${S.deseos.length} deseos</span><span>❓ ${S.preguntas.filter(q=>!q.respuesta).length} preguntas</span>`;
  renderLista(); renderAviso(); renderGaleria(); renderTop(); renderRankJuego();
  const sinMi = yo && !S.deseos.some(d=>d.reservado_por===yo);
@@ -830,6 +916,7 @@ function renderLista(){
   else if(mioAqui) cabecera=`<div class="ok-regalo">🎅 Tú le regalas: <b>${esc(reservado.texto)}</b></div>`;
   else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene quién le regale</div>`;
   c.innerHTML=`
+   <div class="lazo">🎀</div>
    <div class="exp"><span>EXPEDIENTE #${String(S.personas.indexOf(p)+1).padStart(3,"0")}</span></div>
    ${sello}
    <div class="cab">
@@ -1292,8 +1379,10 @@ function activarAgitar(){
 }
 
 /* ---------- Arranque ---------- */
-$("#btnSonido").textContent=sonido?"🔊":"🔇";
+pintarMusica();
+if(localStorage.getItem("panes_grande")==="si") toggleLetra(true);
 luces(); cuenta(); setInterval(cuenta,1000);
+(function estrellas(){ const c=$("#cielo"); for(let i=0;i<70;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"%"; e.style.top=Math.random()*70+"%"; const z=Math.random()<.2?3:2; e.style.width=e.style.height=z+"px"; e.style.animationDelay=(-Math.random()*3)+"s"; e.style.animationDuration=(2+Math.random()*3)+"s"; c.appendChild(e) } })();
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 const listo=cargar().then(()=>$("#cargando").textContent=`${S.personas.length} expedientes listos ✅`);
 $("#aceptarGrande").onclick=()=>{ toggleLetra(true); $("#aceptar").click() };

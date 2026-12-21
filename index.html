@@ -270,6 +270,7 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
 .guirnalda{height:26px;margin:18px -14px 10px;background:radial-gradient(circle at 12px 18px,#ff4d5e 5px,transparent 6px) 0 0/48px 26px,radial-gradient(circle at 36px 18px,var(--oro) 5px,transparent 6px) 0 0/48px 26px,radial-gradient(ellipse at 24px -6px,transparent 18px,#1d6b3f 19px,#1d6b3f 24px,transparent 25px) 0 0/48px 26px}
 /* Tarjetas envueltas como regalo */
 .card{border:3px solid #fff;background:linear-gradient(90deg,transparent calc(50% - 7px),#d7263d14 calc(50% - 7px),#d7263d14 calc(50% + 7px),transparent calc(50% + 7px)),var(--papel)}
+.card .lazo svg{width:58px;height:44px;display:block}
 .card .lazo{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:38px;filter:drop-shadow(0 3px 2px #0004);z-index:3;animation:menear 3s ease-in-out infinite}
 .card::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:14px;border-radius:0 0 var(--r) var(--r);background:radial-gradient(circle at 10px 0,#fff 9px,transparent 10px) 0 0/22px 14px;opacity:.95}
 /* Árbol de la familia */
@@ -639,12 +640,12 @@ $$("[data-masc]").forEach(e=>e.innerHTML=MASCOTA_SVG);
 /* ---------- Datos iniciales (modo prueba) ---------- */
 const SEMILLA = {
  personas:[
-  {id:"p1",nombre:"Gianpierr's",emoji:"🧐",tallas:"Polo L",nota:"Juego de mesa familiar… y que sean serios 😤",foto_url:"",orden:1},
-  {id:"p2",nombre:"Elvira",emoji:"🌸",tallas:"",nota:"Con uno de la lista es feliz 💐",foto_url:"",orden:2},
-  {id:"p3",nombre:"Anny",emoji:"💄",tallas:"Short S",nota:"Uno de estos tres",foto_url:"",orden:3},
-  {id:"p4",nombre:"Tío Armando",emoji:"🧓",tallas:"Short L, Zapatilla 41",nota:"El de más experiencia 😎 Barato y de Plaza Vea, palabras textuales",foto_url:"",orden:4},
-  {id:"p5",nombre:"Armandito",emoji:"😎",tallas:"XL, Short XL",nota:"",foto_url:"",orden:5},
-  {id:"p6",nombre:"Wily",emoji:"👨‍🦳",tallas:"Polera L, Short L, Sandalia 42",nota:"El que quiere L en todo. Idea extra: la camiseta de la foto 👇",foto_url:"",orden:6}
+  {id:"p1",genero:"M",nombre:"Gianpierr's",emoji:"🧐",tallas:"Polo L",nota:"Juego de mesa familiar… y que sean serios 😤",foto_url:"",orden:1},
+  {id:"p2",genero:"F",nombre:"Elvira",emoji:"🌸",tallas:"",nota:"Con uno de la lista es feliz 💐",foto_url:"",orden:2},
+  {id:"p3",genero:"F",nombre:"Anny",emoji:"💄",tallas:"Short S",nota:"Uno de estos tres",foto_url:"",orden:3},
+  {id:"p4",genero:"M",nombre:"Tío Armando",emoji:"🧓",tallas:"Short L, Zapatilla 41",nota:"El de más experiencia 😎 Barato y de Plaza Vea, palabras textuales",foto_url:"",orden:4},
+  {id:"p5",genero:"M",nombre:"Armandito",emoji:"😎",tallas:"XL, Short XL",nota:"",foto_url:"",orden:5},
+  {id:"p6",genero:"M",nombre:"Wily",emoji:"👨‍🦳",tallas:"Polera L, Short L, Sandalia 42",nota:"El que quiere L en todo. Idea extra: la camiseta de la foto 👇",foto_url:"",orden:6}
  ],
  deseos:[
   ["p1","Un juego de mesa familiar","El que esté en el presupuesto",""],["p1","Un libro (cualquiera de estos, no original)","Noches blancas (Dostoievski) · Cartero (Bukowski) · El hombre en busca de sentido (Frankl) · El alquimista (Coelho)",""],["p1","Polo sencillo","Talla L · negro, blanco o gris",""],
@@ -683,12 +684,12 @@ const api = {
  async add(t,row){
   if(!ONLINE){const db=local.get();(db[t]=db[t]||[]).push(row);local.put(db);return}
   const r=await fetch(`${SUPABASE_URL}/rest/v1/${t}`,{method:"POST",headers:{...H(),"Prefer":"return=minimal"},body:JSON.stringify(row)});
-  if(!r.ok) throw new Error(await r.text());
+  if(!r.ok){ const e=await r.text(); if("genero" in row && /genero/.test(e)){ const {genero,...sin}=row; return api.add(t,sin) } throw new Error(e) }
  },
  async upd(t,id,patch){
   if(!ONLINE){const db=local.get();Object.assign(db[t].find(x=>x.id===id),patch);local.put(db);return}
   const r=await fetch(`${SUPABASE_URL}/rest/v1/${t}?id=eq.${encodeURIComponent(id)}`,{method:"PATCH",headers:{...H(),"Prefer":"return=minimal"},body:JSON.stringify(patch)});
-  if(!r.ok) throw new Error(await r.text());
+  if(!r.ok){ const e=await r.text(); if("genero" in patch && /genero/.test(e)){ const {genero,...sin}=patch; return api.upd(t,id,sin) } throw new Error(e) }
  },
  async del(t,id){
   if(!ONLINE){const db=local.get();db[t]=db[t].filter(x=>x.id!==id);local.put(db);return}
@@ -855,9 +856,25 @@ let toquesMasc=0;
 function decir(t,ms=3200){ const d=$("#dice"); d.textContent=t; d.style.display="block"; d.style.animation="none"; void d.offsetWidth; d.style.animation=""; clearTimeout(d._t); d._t=setTimeout(()=>d.style.display="none",ms) }
 $("#mascota").addEventListener("click",()=>{
  const m=$("#mascota"); m.classList.remove("salta"); void m.offsetWidth; m.classList.add("salta");
- const t=azar(DICHOS); decir(t); hablar(t); sonar("pop");
+ const t=azar(DICHOS); decir(t);
  if(++toquesMasc>=10) logro("amigo");
 });
+
+/* ---------- Mujer / hombre (para el color del lazo) ---------- */
+function lazoSVG(mujer){
+ const c=mujer?"#ec4899":"#d7263d", o=mujer?"#be185d":"#9e1428", n=mujer?"#f9a8d4":"#ffc53d";
+ return `<svg viewBox="0 0 58 44" aria-hidden="true"><path d="M26 22 L12 40 L17 41 L22 37 L24 42 L28 24Z" fill="${o}"/><path d="M32 22 L46 40 L41 41 L36 37 L34 42 L30 24Z" fill="${o}"/>
+ <path d="M27 20 C18 4 2 6 4 16 C6 26 20 26 27 22Z" fill="${c}" stroke="${o}" stroke-width="2"/><path d="M31 20 C40 4 56 6 54 16 C52 26 38 26 31 22Z" fill="${c}" stroke="${o}" stroke-width="2"/>
+ <path d="M10 14 C14 10 20 12 23 18" stroke="#ffffff88" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M48 14 C44 10 38 12 35 18" stroke="#ffffff55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <rect x="24" y="15" width="10" height="11" rx="4" fill="${n}" stroke="${o}" stroke-width="2"/></svg>`;
+}
+function esMujer(p){
+ if(p.genero) return p.genero==="F";
+ const n=(p.nombre||"").toLowerCase();
+ if(/^(tía|tia|mamá|mama|abuela|abuelita|prima|hermana|sobrina|señora|sra)\b/.test(n)) return true;
+ if(/^(tío|tio|papá|papa|abuelo|abuelito|primo|hermano|sobrino|señor|sr)\b/.test(n)) return false;
+ return ["elvira","anny","esther","rosa","maría","maria","ana"].some(x=>n.includes(x));
+}
 
 /* ---------- Árbol de la familia ---------- */
 const POS_BOLAS=[[150,104],[126,124],[174,124],[150,150],[112,172],[188,172],[90,198],[210,198],[150,212],[78,246],[116,258],[150,264],[184,258],[222,246]];
@@ -924,7 +941,7 @@ function renderLista(){
   else if(mioAqui) cabecera=`<div class="ok-regalo">🎅 Tú le regalas: <b>${esc(reservado.texto)}</b></div>`;
   else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene quién le regale</div>`;
   c.innerHTML=`
-   <div class="lazo">🎀</div>
+   <div class="lazo">${lazoSVG(esMujer(p))}</div>
    <div class="exp"><span>EXPEDIENTE #${String(S.personas.indexOf(p)+1).padStart(3,"0")}</span></div>
    ${sello}
    <div class="cab">
@@ -1140,7 +1157,7 @@ function abrirWizard(pid){
  if(p && !yo){ /* editar a otro sin identificarse: igual se permite */ }
  const ds=p?S.deseos.filter(d=>d.persona_id===p.id):[];
  const ops=[0,1,2].map(i=>ds[i]?{id:ds[i].id,texto:ds[i].texto,detalle:ds[i].detalle||"",res:!!ds[i].reservado_por}:{id:null,texto:"",detalle:"",res:false});
- W={pid:p?.id||null,paso:0,nombre:p?.nombre||"",emoji:p?.emoji||"",foto:p?.foto_url||"",fotoFile:null,fotoPrev:"",ops,extra:ds.length>3?ds.length-3:0,t:partirTallas(p?.tallas),nota:p?.nota||""};
+ W={pid:p?.id||null,paso:0,nombre:p?.nombre||"",emoji:p?.emoji||"",foto:p?.foto_url||"",fotoFile:null,fotoPrev:"",ops,extra:ds.length>3?ds.length-3:0,t:partirTallas(p?.tallas),nota:p?.nota||"",genero:p?(p.genero||(esMujer(p)?"F":"M")):""};
  pintarPaso(); dWizard.showModal();
 }
 const PASOS=["nombre","foto","opciones","tallas","listo"];
@@ -1153,8 +1170,10 @@ function pintarPaso(){
  if(PASOS[k]==="nombre"){
   c.innerHTML=`<div class="paso">${tit}<h3>👋 ¿Cómo te llamas?</h3><p class="ayuda">Como te dicen en la familia</p>
    <input id="wNombre" maxlength="40" placeholder="Ej: Tía Esther" value="${esc(W.nombre)}" autocomplete="off">
+   <div class="grupo-t">Eres…</div><div class="chips-t" id="wGenero"><button type="button" data-g="F" class="${W.genero==="F"?"sel":""}">👩 Mujer</button><button type="button" data-g="M" class="${W.genero==="M"?"sel":""}">👨 Hombre</button></div>
    <div class="grupo-t">Elige tu dibujito</div><div class="emojis" id="wEmojis">${EMOJIS.map(e=>`<button type="button" class="${e===W.emoji?"sel":""}">${e}</button>`).join("")}</div></div>`;
   $$("#wEmojis button").forEach(b=>b.onclick=()=>{W.emoji=b.textContent;$$("#wEmojis button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
+  $$("#wGenero button").forEach(b=>b.onclick=()=>{W.genero=b.dataset.g;$$("#wGenero button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
   setTimeout(()=>{ if(!W.nombre) $("#wNombre").focus() },300);
  }
  if(PASOS[k]==="foto"){
@@ -1208,7 +1227,7 @@ $("#wSig").onclick=async()=>{
 };
 async function guardarWizard(){
  const btn=$("#wSig"); btn.disabled=true; btn.textContent="Guardando…";
- const nuevo=!W.pid, row={nombre:W.nombre,emoji:W.emoji||"🎁",tallas:tallasTexto(),nota:(W.nota||"").trim()};
+ const nuevo=!W.pid, row={nombre:W.nombre,emoji:W.emoji||"🎁",tallas:tallasTexto(),nota:(W.nota||"").trim(),genero:W.genero||""};
  const pid=W.pid||uid();
  const ok=await hacer(async()=>{
   if(W.fotoFile){toast("Subiendo foto… 📤");row.foto_url=await api.subirFoto(W.fotoFile)}

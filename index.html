@@ -740,6 +740,7 @@ function campana(f,c=0){ tono(f,.9,c,"sine",.12); tono(f*2.01,.5,c,"sine",.05); 
 const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,C6:1046.5};
 function sonar(q){
  if(!sonido) return;
+ if(q==="jingle" && mus.on) return; // si suenan los villancicos, no encimar la campanita
  if(q==="click") tono(880,.08,0,"triangle",.07);
  else if(q==="pop") {tono(600,.08,0,"square",.05);tono(900,.1,.05,"square",.05)}
  else if(q==="moneda") {tono(988,.08,0,"square",.06);tono(1319,.18,.07,"square",.06)}
@@ -1351,7 +1352,7 @@ addEventListener("resize",()=>{ if(tab==="juego"&&!J) ajustarLienzo() });
 /* ---------- Efectos ---------- */
 function toast(m){ if(!m) return; const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2800) }
 function confeti(n=40){ for(let i=0;i<n;i++){const s=document.createElement("div");s.className="confeti";s.textContent=azar(["🎁","⭐","🎄","❄️","🎉","🍬","🔴","🟢","🍞"]);s.style.left=Math.random()*100+"vw";s.style.fontSize=(16+Math.random()*18)+"px";s.style.animationDelay=Math.random()*.7+"s";s.style.animationDuration=(1.8+Math.random())+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3500)} }
-function trineo(){ const t=$("#trineo"); t.classList.remove("vuela"); void t.offsetWidth; t.style.top=(60+Math.random()*220)+"px"; t.classList.add("vuela"); sonar("jingle") }
+function trineo(){ const t=$("#trineo"); t.classList.remove("vuela"); void t.offsetWidth; t.style.top=(60+Math.random()*220)+"px"; t.classList.add("vuela") }
 function cuenta(){
  const ms=NAVIDAD-new Date(); if(ms<0){$("#cuenta").innerHTML='<div><b>🎄</b><span>¡Feliz Navidad!</span></div>';return}
  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;

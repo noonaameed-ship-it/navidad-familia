@@ -13,7 +13,7 @@
  --r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--tinta);min-height:100vh;overflow-x:hidden;
  background:radial-gradient(1200px 600px at 50% -10%,#1f6b45 0%,transparent 60%),linear-gradient(180deg,var(--noche) 0%,#0f3b26 50%,#5a1220 100%);background-attachment:fixed}
 body.disco{animation:disco 1s linear infinite}
@@ -57,7 +57,9 @@ a{color:inherit}
 .marca small{font-size:11px;letter-spacing:2px;opacity:.75;text-transform:uppercase}
 .top-der{display:flex;gap:8px;align-items:center}
 .chip-yo{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 12px;font-size:14px;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.icono{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:19px}
+.icono{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:19px;position:relative}
+.icono.apagado::after{content:"";position:absolute;width:26px;height:3px;background:#ff4d5e;transform:rotate(-45deg);border-radius:2px}
+#btnMusica.suena{animation:latir 1s infinite}
 .hero{text-align:center;color:#fff;margin:14px 0 6px}
 .hero h2{margin:0;font-size:clamp(20px,4.4vw,30px)}
 .hero h2 span{color:var(--oro)}
@@ -246,14 +248,89 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
 @keyframes volar{0%{left:-280px}25%{transform:translateY(-30px)}50%{transform:translateY(10px)}75%{transform:translateY(-25px)}100%{left:110vw}}
 
 .dock{display:none}
+/* Reglas */
+.reglas{background:var(--papel);border-radius:var(--r);padding:14px 16px;margin:12px auto;max-width:640px;box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;overflow:hidden}
+.reglas::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:repeating-linear-gradient(180deg,var(--rojo) 0 14px,#fff 14px 28px)}
+.reglas h3{margin:0 0 8px 6px;font-size:19px}
+.reglas ol{margin:0;padding:0 0 0 6px;list-style:none;display:grid;gap:7px}
+.reglas li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.35}
+.reglas li b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:14px}
+.precio{display:inline-block;background:#fff4d1;border:2px solid var(--oro);border-radius:10px;padding:0 8px;font-weight:900;color:#7a5200;white-space:nowrap}
+.aviso-yo{background:linear-gradient(135deg,#fff4d1,#fff);border:2.5px solid var(--oro);border-radius:16px;padding:12px 14px;margin:0 auto 14px;max-width:640px;display:flex;gap:12px;align-items:center}
+.aviso-yo .e{font-size:34px;animation:menear 2s infinite}
+.aviso-yo div{flex:1;font-size:15px}
+.aviso-yo button{flex:none}
+/* Opciones numeradas */
+.op{flex:none;width:30px;height:30px;border-radius:9px;background:#fde68a;color:#7a5200;display:grid;place-items:center;font-weight:900;font-size:15px}
+.deseo.bloq{opacity:.55}
+.deseo.bloq .t{text-decoration:none}
+.elige{font-size:13px;font-weight:800;color:var(--rojo);margin:10px 0 2px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.leer{background:#e0f2fe;color:#075985;font-size:12.5px;padding:6px 10px;box-shadow:none}
+.sorpresa{background:#f5f3ff;border:2px dashed #a78bfa;border-radius:14px;padding:10px;text-align:center;font-weight:800;color:#6d28d9;margin:8px 0;font-size:14px}
+.ok-regalo{background:#dcfce7;border:2px solid #86efac;border-radius:14px;padding:9px 12px;font-weight:800;color:#166534;margin:8px 0;font-size:14px}
+/* Asistente de registro */
+#dWizard .dlg{padding-top:18px}
+.pasos{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+.pasos i{width:34px;height:7px;border-radius:9px;background:#e7d7bf;transition:background .3s}
+.pasos i.on{background:var(--rojo)}
+.paso-tit{font-size:12px;letter-spacing:1.5px;color:var(--gris);font-weight:800;text-align:center}
+.paso h3{text-align:center;font-size:22px;margin:4px 0 4px}
+.paso .ayuda{text-align:center;color:var(--gris);font-size:14.5px;margin:0 0 12px}
+.paso{animation:entrar .3s ease both}
+.wiz-foto{width:130px;height:130px;border-radius:50%;margin:6px auto 12px;background:linear-gradient(135deg,#fff,#ffeccc);border:4px solid var(--oro);display:grid;place-items:center;font-size:64px;overflow:hidden}
+.wiz-foto img{width:100%;height:100%;object-fit:cover}
+.grande-btn{display:block;width:100%;font-size:17px;padding:15px;margin-top:8px}
+.opcion-wiz{background:#fff;border:2px solid #eadbc3;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.opcion-wiz .cab-op{display:flex;align-items:center;gap:8px;font-weight:900;margin-bottom:6px}
+.opcion-wiz input{margin-bottom:6px}
+.opcion-wiz.lista{border-color:#86efac;background:#f0fdf4}
+.opcion-wiz.reservada{opacity:.6}
+.grupo-t{margin:10px 0 4px;font-weight:900;font-size:15px}
+.chips-t{display:flex;flex-wrap:wrap;gap:6px}
+.chips-t button{background:#fff;border:2px solid #ddc9ab;box-shadow:none;padding:9px 13px;font-size:15.5px;min-width:48px}
+.chips-t button.sel{background:#15803d;border-color:#15803d;color:#fff}
+.resumen{background:#fff;border-radius:16px;padding:12px;border:2px solid #eadbc3;font-size:15px}
+.resumen p{margin:6px 0}
+.wiz-pie{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px}
+.wiz-pie button{padding:14px;font-size:16.5px}
+/* Letra grande */
+body.grande #mascota{display:none}
+body.grande .card h3{font-size:25px}
+body.grande .deseo .txt{font-size:19px}
+body.grande .deseo .det,body.grande .nota,body.grande .preg{font-size:16px}
+body.grande .chip{font-size:15px;padding:4px 11px}
+body.grande .mini{font-size:16px;padding:11px 14px}
+body.grande .reglas li{font-size:18px}
+body.grande .reglas h3,body.grande .caja h2{font-size:23px}
+body.grande .aviso-yo div{font-size:17.5px}
+body.grande .ok-regalo,body.grande .sorpresa,body.grande .elige{font-size:16.5px}
+body.grande .op{width:36px;height:36px;font-size:18px}
+body.grande .buscar{font-size:18px;padding:14px 18px}
+body.grande .filtros button{font-size:15.5px;padding:9px 14px}
+body.grande .mision-top,body.grande .mini-stats span{font-size:15px}
+body.grande .dock button{font-size:12.5px}body.grande .dock button b{font-size:27px}
+body.grande .dlg h3,body.grande .paso h3{font-size:25px}
+body.grande .dlg input{font-size:19px;padding:13px}
+body.grande .dlg,body.grande .paso .ayuda,body.grande .resumen{font-size:17px}
+body.grande .lista-nombres button{font-size:18px;padding:15px 8px}
+body.grande .chips-t button{font-size:19px;padding:12px 15px}
+body.grande .grupo-t{font-size:17.5px}
+body.grande .dlg .pie button,body.grande .wiz-pie button{font-size:18.5px;padding:16px}
+body.grande .tabs button{font-size:17px}
+body.grande .leer{font-size:15px;padding:9px 13px}
+body.grande .deseo .ia{display:none}
+body.grande .card{animation:none}
 
 /* ===== Celular ===== */
 @media (max-width:700px){
  .wrap{padding:0 10px calc(120px + env(safe-area-inset-bottom))}
  .luces{margin:0 -10px}
- .marca .masc{width:46px}.marca b{font-size:19px}.marca small{font-size:9.5px}
- .chip-yo{font-size:13px;padding:8px 10px}
- .icono{width:38px;height:38px;font-size:17px}
+ .top{gap:6px}
+ .marca{gap:6px;min-width:0}
+ .marca .masc{width:40px;flex:none}.marca b{font-size:15px;line-height:1.05;max-width:84px}.marca small{display:none}
+ .top-der{gap:5px;min-width:0}
+ .chip-yo{font-size:12.5px;padding:7px 9px;max-width:28vw}
+ .icono{width:34px;height:34px;font-size:15px;flex:none}
  .cuenta{gap:6px;width:100%}.cuenta div{flex:1;min-width:0;padding:7px 4px}.cuenta b{font-size:22px}
  .tabs{display:none}
  .herram{position:sticky;top:6px;z-index:12}
@@ -292,8 +369,10 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
   <div class="masc" data-masc></div>
   <div class="clas">ULTRA SECRETO</div>
   <h1>Operación<br>Panetón</h1>
-  <p>Tu misión, si decides aceptarla: <b>que nadie de la familia se quede sin regalo</b> y que nadie repita. 🕵️🎁</p>
-  <button class="b-oro" id="aceptar">🎄 Acepto la misión</button>
+  <p>Tu misión, si decides aceptarla: <b>regalar 1 de las 3 opciones</b> de tu persona, entre <b>S/ 20 y S/ 50</b>. 🕵️🎁</p>
+  <button class="b-oro" id="aceptar">🎄 Acepto la misión</button><br>
+  <button class="b-vidrio" id="aceptarGrande" style="margin-top:12px;font-size:16px;padding:11px 18px">👓 Entrar con letra grande</button>
+  <div class="cargando">🎵 Con música navideña · se quita arriba con el botón 🎵</div>
   <div class="cargando" id="cargando">Cargando expedientes…</div>
  </div>
 </div>
@@ -307,6 +386,8 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
   </div>
   <div class="top-der">
    <button class="chip-yo" id="chipYo" onclick="abrirRegistro()">👤 ¿Quién eres?</button>
+   <button class="icono b-vidrio" id="btnLetra" onclick="toggleLetra()" title="Letra grande" style="font-size:15px;font-weight:900">Aa</button>
+   <button class="icono b-vidrio" id="btnMusica" onclick="toggleMusica()" title="Música">🎵</button>
    <button class="icono b-vidrio" id="btnSonido" onclick="toggleSonido()" title="Sonido">🔊</button>
   </div>
  </div>
@@ -321,6 +402,17 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
   <div class="barra-m"><i id="prog" style="width:0"></i><span class="trineo-mini" id="trMini" style="left:0">🛷</span></div>
   <div class="mini-stats" id="stats"></div>
  </div>
+
+ <section class="reglas" id="reglas">
+  <h3>📜 Reglas de la misión</h3>
+  <ol>
+   <li><b class="n">1</b><span>Cada uno pone <b>3 opciones</b> de regalo con su talla.</span></li>
+   <li><b class="n">2</b><span>Busca a la persona que te toca, elige <b>1 de sus 3 opciones</b> y toca <b>«🎁 Yo le regalo esto»</b>.</span></li>
+   <li><b class="n">3</b><span>Presupuesto: <span class="precio">S/ 20 a S/ 50</span>. Si quieres dar más, ya es cosa tuya 😉</span></li>
+   <li><b class="n">4</b><span>Lo que te van a regalar <b>a ti</b> es sorpresa: no lo vas a ver 🤫</span></li>
+  </ol>
+ </section>
+ <div id="avisoYo"></div>
 
  <nav class="tabs" id="tabs">
   <button data-tab="lista" class="on">🎁 Lista</button>
@@ -421,18 +513,15 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
  <h3>🕵️ Identifícate, agente</h3>
  <div style="font-size:14px">Toca tu nombre. Si no estás, regístrate (sin contraseña).</div>
  <div class="lista-nombres" id="listaNombres"></div>
- <div class="pie"><button class="b-gris" onclick="dRegistro.close()">Solo miro 👀</button><button class="b-oro" onclick="dRegistro.close();abrirPersona()">➕ Registrarme</button></div>
+ <div class="pie"><button class="b-gris" onclick="dRegistro.close()">Solo miro 👀</button><button class="b-oro" onclick="dRegistro.close();abrirWizard()">➕ Registrarme</button></div>
 </div></dialog>
 
-<dialog id="dPersona"><form class="dlg" method="dialog" onsubmit="guardarPersona(event)">
- <h3 id="tPersona">➕ Nuevo agente</h3>
- <label>Nombre (como te dicen en la familia)</label><input id="pNombre" required maxlength="40" placeholder="Ej: Tía Esther">
- <label>Tu emoji</label><input id="pEmoji" maxlength="8" placeholder="🎅"><div class="emojis" id="emojis"></div>
- <label>Foto de perfil (opcional)</label><input id="pFoto" type="file" accept="image/*">
- <label>Tus tallas (separadas por coma)</label><input id="pTallas" placeholder="Polo M, Short L, Zapatilla 40">
- <label>Algo sobre ti</label><input id="pNota" maxlength="140" placeholder="Nada de medias por favor 🧦❌">
- <div class="pie"><button class="b-gris" value="no" formnovalidate>Cancelar</button><button class="b-verde" value="ok">Guardar</button></div>
+<dialog id="dWizard"><form class="dlg" method="dialog" onsubmit="return false">
+ <div class="pasos" id="wPasos"></div>
+ <div id="wCuerpo"></div>
+ <div class="wiz-pie"><button type="button" class="b-gris" id="wAtras">⬅ Atrás</button><button type="button" class="b-verde" id="wSig">Siguiente ➜</button></div>
 </form></dialog>
+<input type="file" id="wFotoIn" accept="image/*" hidden>
 
 <dialog id="dDeseo"><form class="dlg" method="dialog" onsubmit="guardarDeseo(event)">
  <h3>🎁 Nuevo deseo para <span id="dDeseoNom"></span></h3>
@@ -509,7 +598,7 @@ const SEMILLA = {
   {id:"p6",nombre:"Wily",emoji:"👨‍🦳",tallas:"Polera L, Short L, Sandalia 42",nota:"El que quiere L en todo. Idea extra: la camiseta de la foto 👇",foto_url:"",orden:6}
  ],
  deseos:[
-  ["p1","Un juego de mesa familiar","El que esté en el presupuesto",""],["p1","Libro: Noches blancas (Dostoievski)","No original",""],["p1","Libro: Cartero (Bukowski)","No original",""],["p1","Libro: El hombre en busca de sentido (Frankl)","No original",""],["p1","Libro: El alquimista (Coelho)","No original",""],["p1","Polo sencillo","Talla L · negro, blanco o gris",""],
+  ["p1","Un juego de mesa familiar","El que esté en el presupuesto",""],["p1","Un libro (cualquiera de estos, no original)","Noches blancas (Dostoievski) · Cartero (Bukowski) · El hombre en busca de sentido (Frankl) · El alquimista (Coelho)",""],["p1","Polo sencillo","Talla L · negro, blanco o gris",""],
   ["p2","Chalitas (sandalias)","Talla por confirmar",""],["p2","Short negro","Talla por confirmar",""],["p2","Polera fresca","Talla por confirmar",""],
   ["p3","Brochas de maquillaje","",""],["p3","Tobillera","Dorada ✨",""],["p3","Un short","Talla S",""],
   ["p4","Polo con cuello","Color vino 🍷",""],["p4","Short negrito","Talla L",""],["p4","Zapatilla negra","Talla 41 · Plaza Vea, barata",""],
@@ -614,11 +703,76 @@ function sonar(q){
   let t=0; m.forEach(([n,d])=>{campana(N[n],t);t+=d*.17});
  }
 }
-function toggleSonido(){ sonido=!sonido; localStorage.setItem("panes_sonido",sonido?"si":"no"); $("#btnSonido").textContent=sonido?"🔊":"🔇"; if(sonido){ctx();sonar("pop")} }
+function toggleSonido(){ sonido=!sonido; localStorage.setItem("panes_sonido",sonido?"si":"no"); $("#btnSonido").textContent=sonido?"🔊":"🔇"; pintarMusica();
+if(localStorage.getItem("panes_grande")==="si") toggleLetra(true); if(sonido){ctx();sonar("pop")} }
 function hablar(t){
  if(!sonido||!("speechSynthesis" in window)) return;
  try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")); u.lang="es-PE"; u.rate=1.05; u.pitch=1.3; speechSynthesis.speak(u)}catch(e){}
 }
+
+/* ---------- Música navideña (melodías tradicionales de dominio público) ---------- */
+const CANCIONES=[
+ // Jingle Bells (coro)
+ "E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4",
+ // We Wish You a Merry Christmas
+ "G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3",
+ // Deck the Halls
+ "G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 R:2 G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:3 R:1"
+];
+const BAJOS={C:130.81,D:146.83,E:164.81,F:174.61,G:196,A:220,B:246.94};
+function frec(n){ const m=n.match(/^([A-G])(#?)(\d)$/); if(!m) return 0; const idx={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0); return 440*Math.pow(2,(idx-9)/12+(+m[3]-4)) }
+let musica=localStorage.getItem("panes_musica")!=="no", mus={on:false,gain:null,timer:null,cancion:0};
+function notaCaja(a,dest,f,t,dur,vol){
+ const o=a.createOscillator(), o2=a.createOscillator(), g=a.createGain();
+ o.type="sine"; o2.type="triangle"; o.frequency.value=f; o2.frequency.value=f*2;
+ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.35,dur*1.6));
+ const g2=a.createGain(); g2.gain.value=.25; o.connect(g); o2.connect(g2).connect(g); g.connect(dest);
+ o.start(t); o2.start(t); o.stop(t+dur*1.7+.1); o2.stop(t+dur*1.7+.1);
+}
+function tocarCancion(){
+ const a=ctx(); if(!a||!mus.on) return;
+ const beat=.36, notas=CANCIONES[mus.cancion%CANCIONES.length].split(" ").map(x=>x.split(":"));
+ let t=a.currentTime+.1, i=0;
+ for(const [n,d] of notas){
+  const dur=+d*beat;
+  if(n!=="R"){ const f=frec(n); notaCaja(a,mus.gain,f,t,dur,.18);
+   if(i%2===0) notaCaja(a,mus.gain,BAJOS[n[0]]||130.81,t,dur*1.2,.07); }
+  // cascabel suave en cada tiempo
+  if(i%2===0){ const b=a.createBufferSource(), buf=a.createBuffer(1,a.sampleRate*.08,a.sampleRate), ch=buf.getChannelData(0); for(let k=0;k<ch.length;k++) ch[k]=(Math.random()*2-1)*Math.pow(1-k/ch.length,3); b.buffer=buf; const hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=6000; const gg=a.createGain(); gg.gain.value=.05; b.connect(hp).connect(gg).connect(mus.gain); b.start(t) }
+  t+=dur; i++;
+ }
+ const total=(t-a.currentTime)*1000;
+ mus.cancion++; mus.timer=setTimeout(()=>{ if(mus.on) tocarCancion() },total+1200);
+}
+// Si subes "musica.mp3" al repo, se usa esa canción; si no, suenan las melodías de arriba.
+const PISTA=new Audio("musica.mp3"); PISTA.loop=true; PISTA.volume=.45; PISTA.preload="auto";
+let pistaOk=null; PISTA.addEventListener("canplay",()=>pistaOk=true,{once:true}); PISTA.addEventListener("error",()=>pistaOk=false,{once:true});
+function iniciarMusica(){
+ if(mus.on||!musica) return;
+ if(pistaOk!==false){
+  mus.on=true; mus.pista=true;
+  PISTA.play().then(()=>pintarMusica()).catch(()=>{ mus.on=false; mus.pista=false; if(pistaOk===false) iniciarMusica() });
+  PISTA.addEventListener("error",()=>{ if(mus.pista){ mus.on=false; mus.pista=false; iniciarMusica() } },{once:true});
+  pintarMusica(); return;
+ }
+ const a=ctx(); if(!a) return;
+ mus.on=true; mus.gain=a.createGain(); mus.gain.gain.setValueAtTime(0,a.currentTime); mus.gain.gain.linearRampToValueAtTime(.55,a.currentTime+1.5); mus.gain.connect(a.destination);
+ tocarCancion(); pintarMusica();
+}
+function pararMusica(){
+ mus.on=false; clearTimeout(mus.timer);
+ if(mus.pista){ PISTA.pause(); mus.pista=false; pintarMusica(); return }
+ if(mus.gain&&AC){ const g=mus.gain; g.gain.cancelScheduledValues(AC.currentTime); g.gain.setValueAtTime(g.gain.value,AC.currentTime); g.gain.linearRampToValueAtTime(0,AC.currentTime+.4); setTimeout(()=>g.disconnect(),600) }
+ mus.gain=null; pintarMusica();
+}
+function toggleMusica(){
+ musica=!musica; localStorage.setItem("panes_musica",musica?"si":"no");
+ if(musica){ iniciarMusica(); toast("🎵 Música encendida") } else { pararMusica(); toast("🔇 Música apagada") }
+}
+function pintarMusica(){ const b=$("#btnMusica"); if(!b) return; b.classList.toggle("apagado",!musica); b.classList.toggle("suena",mus.on) }
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(mus.on){pararMusica();mus.pausada=true} } else if(mus.pausada&&musica){ mus.pausada=false; iniciarMusica() } });
+// si ya habían entrado antes, la música arranca con el primer toque
+document.addEventListener("pointerdown",function primero(e){ if($("#splash").classList.contains("fuera") && !e.target.closest("#btnMusica")){ iniciarMusica(); document.removeEventListener("pointerdown",primero) } });
 
 /* ---------- Don Panetón habla ---------- */
 const DICHOS = [
@@ -651,7 +805,7 @@ function render(){
  const pct=S.personas.length?Math.round(conRegalo/S.personas.length*100):0;
  $("#prog").style.width=pct+"%"; $("#trMini").style.left=Math.max(3,pct)+"%"; $("#pct").textContent=pct+"%";
  $("#stats").innerHTML=`<span>${ONLINE?"🟢 En vivo":"🟡 Modo prueba"}</span><span>👥 ${S.personas.length}/${TOTAL_FAMILIA} agentes</span><span>✅ ${conRegalo} con regalo</span><span>🎁 ${S.deseos.length} deseos</span><span>❓ ${S.preguntas.filter(q=>!q.respuesta).length} preguntas</span>`;
- renderLista(); renderGaleria(); renderTop(); renderRankJuego();
+ renderLista(); renderAviso(); renderGaleria(); renderTop(); renderRankJuego();
  const sinMi = yo && !S.deseos.some(d=>d.reservado_por===yo);
  $$('[data-tab="lista"]').forEach(b=>{b.querySelector(".punto")?.remove(); if(sinMi) b.insertAdjacentHTML("beforeend",'<i class="punto"></i>')});
 }
@@ -660,51 +814,95 @@ function renderLista(){
  const g=$("#grid"); g.innerHTML=""; let i=0;
  for(const p of S.personas){
   const ds=S.deseos.filter(d=>d.persona_id===p.id), qs=S.preguntas.filter(q=>q.persona_id===p.id);
-  const yaTiene=ds.some(d=>d.reservado_por);
+  const esEl=yo && yo===p.nombre;
+  const reservado=ds.find(d=>d.reservado_por);
   const texto=(p.nombre+" "+p.tallas+" "+p.nota+" "+ds.map(d=>d.texto+" "+d.detalle).join(" ")).toLowerCase();
   if(f && !texto.includes(f)) continue;
-  if(filtro==="sin" && yaTiene) continue;
+  if(filtro==="sin" && reservado) continue;
   if(filtro==="mios" && !ds.some(d=>d.reservado_por===yo)) continue;
   if(filtro==="preg" && !qs.some(q=>!q.respuesta)) continue;
   const tallas=(p.tallas||"").split(",").map(t=>t.trim()).filter(Boolean);
+  const mioAqui=reservado && reservado.reservado_por===yo;
   const c=document.createElement("div"); c.className="card"; c.style.setProperty("--i",i++); c.dataset.id=p.id;
+  const sello = esEl?`<div class="sello" style="color:#6d28d9;border-color:#6d28d9">🤫 Sorpresa</div>`:`<div class="sello ${reservado?"si":"no"}">${reservado?"Misión cumplida":"Sin regalo"}</div>`;
+  let cabecera="";
+  if(esEl) cabecera=`<div class="sorpresa">🤫 Esta es tu tarjeta. Lo que te van a regalar es sorpresa.</div>`;
+  else if(mioAqui) cabecera=`<div class="ok-regalo">🎅 Tú le regalas: <b>${esc(reservado.texto)}</b></div>`;
+  else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene quién le regale</div>`;
   c.innerHTML=`
    <div class="exp"><span>EXPEDIENTE #${String(S.personas.indexOf(p)+1).padStart(3,"0")}</span></div>
-   <div class="sello ${yaTiene?"si":"no"}">${yaTiene?"Misión cumplida":"Sin regalo"}</div>
+   ${sello}
    <div class="cab">
     <div class="avatar" data-p="${p.id}" title="Tócame">
      <div class="cara">${urlOk(p.foto_url)?`<img src="${esc(p.foto_url)}" alt="">`:esc(p.emoji||"🎁")}</div>
      <div class="gorro">🎅</div>
-     ${p.nombre===yo?`<div class="cam" title="Cambiar mi foto">📷</div>`:""}
+     ${esEl?`<div class="cam" title="Cambiar mi foto">📷</div>`:""}
     </div>
-    <h3>${esc(p.nombre)}<small>${ds.length} deseo${ds.length===1?"":"s"}${p.nombre===yo?" · ¡eres tú! 👋":""}</small></h3>
+    <h3>${esc(p.nombre)}<small>${ds.length} opci${ds.length===1?"ón":"ones"}${esEl?" · ¡eres tú! 👋":""}</small></h3>
    </div>
    <div class="tallas">${tallas.length?tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join(""):`<span class="chip falta">📏 ¡Faltan tallas!</span>`}</div>
    ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:""}
-   <ul class="deseos">${ds.length?ds.map(d=>itemDeseo(d,p)).join(""):`<div class="vacio">Todavía no pide nada 🙄<br>¡Agrega deseos!</div>`}</ul>
+   ${cabecera}
+   ${ds.length?`<div class="elige"><span>${esEl?"Tus opciones:":reservado?"Opciones:":"👇 Elige 1 de estas opciones"}</span><button class="leer" onclick="leer('${p.id}')">🔈 Escuchar</button></div>`:""}
+   <ul class="deseos">${ds.length?ds.map((d,k)=>itemDeseo(d,p,k,reservado,esEl)).join(""):`<div class="vacio">Todavía no pone sus opciones 🙄</div>`}</ul>
    ${qs.length?`<div class="pregs">${qs.map(q=>`<div class="preg"><b>${esc(q.autor)}:</b> ${esc(q.texto)}${q.respuesta?`<span class="r">↳ ${esc(q.respuesta)}</span>`:` <button class="mini b-gris" onclick="responder('${q.id}')">Responder</button>`}</div>`).join("")}</div>`:""}
    <div class="acciones">
-    <button class="mini b-verde" onclick="abrirDeseo('${p.id}')">➕ Deseo</button>
+    <button class="mini b-verde" onclick="abrirDeseo('${p.id}')">➕ Opción</button>
     <button class="mini b-gris" onclick="preguntar('${p.id}')">❓ Preguntar</button>
-    <button class="mini b-gris" onclick="abrirPersona('${p.id}')">✏️ Editar</button>
+    <button class="mini b-gris" onclick="abrirWizard('${p.id}')">✏️ Editar</button>
    </div>`;
   g.appendChild(c);
  }
  const faltan=TOTAL_FAMILIA-S.personas.length;
  if(!f && filtro==="todos" && faltan>0){
   const v=document.createElement("div"); v.className="fantasma"; v.style.setProperty("--i",i++);
-  v.innerHTML=`<div class="fantasmas">${Array.from({length:faltan},(_,k)=>`<span style="animation-delay:${k*-.3}s">👻</span>`).join("")}</div><b style="font-size:19px">¡Faltan ${faltan} agentes!</b><div style="font-size:13.5px;opacity:.9;margin:4px 0 12px">Sin contraseña: nombre, emoji y listo</div><span class="b-oro" style="padding:10px 18px;border-radius:99px;font-weight:800">🙋 Registrarme</span>`;
-  v.onclick=()=>abrirPersona(); g.appendChild(v);
+  v.innerHTML=`<div class="fantasmas">${Array.from({length:faltan},(_,k)=>`<span style="animation-delay:${k*-.3}s">👻</span>`).join("")}</div><b style="font-size:19px">¡Faltan ${faltan} agentes!</b><div style="font-size:14.5px;opacity:.95;margin:4px 0 12px">¿No sales en la lista? Te ayudo paso a paso</div><span class="b-oro" style="padding:12px 20px;border-radius:99px;font-weight:800;font-size:16px">🙋 Registrarme</span>`;
+  v.onclick=()=>abrirWizard(); g.appendChild(v);
  }
- if(!g.children.length) g.innerHTML=`<div class="vacio" style="background:var(--papel);grid-column:1/-1">${filtro==="mios"?"Aún no reservas nada. ¡Anímate! 🎅":"Nada por aquí 🤷"}</div>`;
+ if(!g.children.length) g.innerHTML=`<div class="vacio" style="background:var(--papel);grid-column:1/-1">${filtro==="mios"?"Aún no eliges ningún regalo 🎅":"Nada por aquí 🤷"}</div>`;
 }
-function itemDeseo(d,p){
- const mio=yo && d.reservado_por===yo, esEl=yo && yo===p.nombre;
- const estado=d.reservado_por?(mio?`<span class="estado">🎅 Lo regalas tú</span>`:`<span class="estado">🤫 Alguien ya lo tiene cubierto</span>`):"";
- const boton=d.reservado_por?(mio?`<button class="mini b-gris" onclick="soltar('${d.id}')">Soltar</button>`:"")
-   :(esEl?"":`<button class="mini b-rojo" onclick="reservar('${d.id}',this)">🎁 Yo lo regalo</button>`);
+function itemDeseo(d,p,k,reservado,esEl){
  const tieneFoto=urlOk(d.foto_url);
- return `<li class="deseo ${d.reservado_por?"reservado":""}"><div class="txt"><span class="t">${esc(d.texto)}</span>${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}${estado}${tieneFoto?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:""}</div><div class="col">${boton}${!d.reservado_por?`<button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button>`:""}</div>${!tieneFoto&&!d.reservado_por?tarjetaIA(d):""}</li>`;
+ const det=d.detalle?`<span class="det">${esc(d.detalle)}</span>`:"";
+ const img=tieneFoto?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:"";
+ if(esEl){ // el festejado no ve reservas
+  return `<li class="deseo"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${img}</div><div class="col"><button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button></div></li>`;
+ }
+ const esta=d.reservado_por, mio=esta && d.reservado_por===yo;
+ const bloq=reservado && !esta;
+ let boton="";
+ if(mio) boton=`<button class="mini b-gris" onclick="soltar('${d.id}')">Cambiar</button>`;
+ else if(!reservado) boton=`<button class="mini b-rojo" onclick="reservar('${d.id}',this)">🎁 Yo le regalo esto</button>`;
+ const estado=esta?(mio?`<span class="estado">🎅 Lo regalas tú</span>`:`<span class="estado">🤫 Ya lo eligió alguien</span>`):"";
+ return `<li class="deseo ${esta?"reservado":""} ${bloq?"bloq":""}"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${estado}${img}</div><div class="col">${boton}</div>${!tieneFoto&&!reservado?tarjetaIA(d):""}</li>`;
+}
+function renderAviso(){
+ const yoP=S.personas.find(p=>p.nombre===yo), box=$("#avisoYo");
+ if(!yoP){ box.innerHTML=yo?"":`<div class="aviso-yo"><span class="e">🕵️</span><div><b>¿Quién eres?</b><br>Toca aquí para entrar o registrarte.</div><button class="b-oro" onclick="abrirRegistro()">Entrar</button></div>`; return }
+ const n=S.deseos.filter(d=>d.persona_id===yoP.id).length, falt=[];
+ if(n<3) falt.push(`${3-n} opci${3-n===1?"ón":"ones"} de regalo`);
+ if(!yoP.tallas) falt.push("tus tallas");
+ if(!urlOk(yoP.foto_url)) falt.push("tu foto (opcional)");
+ const doy=S.deseos.find(d=>d.reservado_por===yo);
+ if(falt.length && (n<3||!yoP.tallas)) box.innerHTML=`<div class="aviso-yo"><span class="e">📝</span><div><b>${esc(yo)}, te falta:</b><br>${falt.map(esc).join(", ")}</div><button class="b-oro" onclick="abrirWizard('${yoP.id}')">Completar</button></div>`;
+ else if(!doy) box.innerHTML=`<div class="aviso-yo"><span class="e">🎁</span><div><b>¡Tu perfil está completo!</b><br>Ahora busca a quien te toca y elige su regalo.</div></div>`;
+ else box.innerHTML=`<div class="aviso-yo" style="border-color:#86efac;background:#f0fdf4"><span class="e">✅</span><div><b>¡Misión cumplida, ${esc(yo)}!</b><br>Vas a regalar: ${esc(doy.texto)}</div></div>`;
+}
+function leer(pid){
+ const p=S.personas.find(x=>x.id===pid), ds=S.deseos.filter(d=>d.persona_id===pid);
+ if(!("speechSynthesis" in window)) return toast("Tu celular no puede leer en voz alta");
+ const limpio=t=>String(t||"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/·/g,",");
+ let t=`Opciones de regalo para ${p.nombre}. `+ds.map((d,k)=>`Opción ${k+1}: ${d.texto}. ${d.detalle||""}.`).join(" ");
+ if(p.tallas) t+=` Sus tallas: ${p.tallas}.`;
+ t+=" El presupuesto es de veinte a cincuenta soles.";
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(limpio(t)); u.lang="es-PE"; u.rate=.9; speechSynthesis.speak(u);
+ toast("🔈 Leyendo las opciones de "+p.nombre);
+}
+function toggleLetra(forzar){
+ const on=forzar!==undefined?forzar:!document.body.classList.contains("grande");
+ document.body.classList.toggle("grande",on); localStorage.setItem("panes_grande",on?"si":"no");
+ $("#btnLetra").style.background=on?"var(--oro)":""; $("#btnLetra").style.color=on?"#3b2a00":"";
+ if(forzar===undefined) toast(on?"👓 Letra grande activada":"Letra normal");
 }
 
 /* ---------- La IA sugiere ---------- */
@@ -725,7 +923,8 @@ function sugerencia(d){
  const t=d.texto+" "+(d.detalle||"");
  const hit=CATALOGO.find(c=>c[0].test(t))||[null,"🎁","#d7263d",["Algo parecido a lo que pidió","Una tarjeta de regalo","Pregúntale su talla y color 😉"],null];
  const talla=(t.match(/talla\s*([A-Z0-9]{1,3})/i)||[])[1];
- const q=(hit[4]||d.texto.replace(/^libro:\s*/i,"libro "))+(talla&&!/libro/i.test(t)?" talla "+talla:"");
+ const libro=/libro/i.test(t), primero=(d.detalle||"").split("·")[0].replace(/\(.*?\)/g,"").trim();
+ const q=(hit[4]||(libro?"libro "+(primero&&!/^no original/i.test(primero)?primero:d.texto.replace(/^libro:\s*/i,"")):d.texto))+(talla&&!/libro/i.test(t)?" talla "+talla:"");
  return {emo:hit[1],color:hit[2],ideas:hit[3],q};
 }
 function tarjetaIA(d){
@@ -825,29 +1024,118 @@ function abrirRegistro(){
 function ponerYo(n){ yo=n; localStorage.setItem("panes_yo",yo); render(); toast(`Bienvenido, agente ${yo} 🕵️`); sonar("jingle"); confeti(14); setTimeout(()=>logro("agente"),900) }
 function necesitoNombre(){ if(yo) return true; abrirRegistro(); toast("Primero identifícate 🕵️"); return false }
 
-/* ---------- Personas ---------- */
+/* ---------- Registro paso a paso ---------- */
 const EMOJIS=["🎅","🤶","🧝","⛄","🦌","🎄","🌟","🍪","🧸","😎","🤓","🥳","😇","🐱","🐶","👵","👴","👩","👨","👧","👦","💃","🕺","🍷","⚽","🎸","📚","💄"];
-let personaEdit=null;
-function abrirPersona(id){
- personaEdit=id||null; const p=S.personas.find(x=>x.id===id)||{};
- $("#tPersona").textContent=id?"✏️ Editar a "+p.nombre:"➕ Nuevo agente";
- $("#pNombre").value=p.nombre||""; $("#pEmoji").value=p.emoji||""; $("#pTallas").value=p.tallas||""; $("#pNota").value=p.nota||""; $("#pFoto").value="";
- $("#emojis").innerHTML=EMOJIS.map(e=>`<button type="button" class="${e===p.emoji?"sel":""}">${e}</button>`).join("");
- $$("#emojis button").forEach(b=>b.onclick=()=>{$("#pEmoji").value=b.textContent;$$("#emojis button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
- dPersona.showModal();
+const T_ROPA=["XS","S","M","L","XL","XXL"], T_CALZ=["35","36","37","38","39","40","41","42","43","44","45"];
+const IDEAS_OP=["Ej: Polo negro","Ej: Perfume","Ej: Libro, juego, sandalias…"];
+let W=null;
+function partirTallas(str){
+ const r={polo:"",short:"",calz:"",otras:[]};
+ (str||"").split(",").map(x=>x.trim()).filter(Boolean).forEach(tk=>{
+  let m;
+  if(/^(polo|polera|camiseta|camisa|blusa)/i.test(tk)&&(m=tk.match(/\b(XXL|XL|XS|S|M|L)\b/i))) r.polo=m[1].toUpperCase();
+  else if(/^(short|pantal|buzo|jean)/i.test(tk)&&(m=tk.match(/\b(XXL|XL|XS|S|M|L)\b/i))) r.short=m[1].toUpperCase();
+  else if(/^(zapat|sandal|calzado|chala|chalita)/i.test(tk)&&(m=tk.match(/\b(3[5-9]|4[0-5])\b/))) r.calz=m[1];
+  else r.otras.push(tk);
+ });
+ r.otras=r.otras.join(", "); return r;
 }
-async function guardarPersona(e){
- if(e.submitter?.value!=="ok") return;
- const row={nombre:$("#pNombre").value.trim(),emoji:$("#pEmoji").value.trim()||"🎁",tallas:$("#pTallas").value.trim(),nota:$("#pNota").value.trim()};
- if(!personaEdit && S.personas.some(p=>p.nombre.toLowerCase()===row.nombre.toLowerCase())){toast("Ya hay alguien llamado "+row.nombre+" 🤔");return}
- const file=$("#pFoto").files[0];
+function abrirWizard(pid){
+ const p=S.personas.find(x=>x.id===pid);
+ if(p && !yo){ /* editar a otro sin identificarse: igual se permite */ }
+ const ds=p?S.deseos.filter(d=>d.persona_id===p.id):[];
+ const ops=[0,1,2].map(i=>ds[i]?{id:ds[i].id,texto:ds[i].texto,detalle:ds[i].detalle||"",res:!!ds[i].reservado_por}:{id:null,texto:"",detalle:"",res:false});
+ W={pid:p?.id||null,paso:0,nombre:p?.nombre||"",emoji:p?.emoji||"",foto:p?.foto_url||"",fotoFile:null,fotoPrev:"",ops,extra:ds.length>3?ds.length-3:0,t:partirTallas(p?.tallas),nota:p?.nota||""};
+ pintarPaso(); dWizard.showModal();
+}
+const PASOS=["nombre","foto","opciones","tallas","listo"];
+function pintarPaso(){
+ const k=W.paso, c=$("#wCuerpo");
+ $("#wPasos").innerHTML=PASOS.map((_,i)=>`<i class="${i<=k?"on":""}"></i>`).join("");
+ $("#wAtras").textContent=k===0?"Cancelar":"⬅ Atrás";
+ $("#wSig").textContent=k===PASOS.length-1?"✅ Guardar todo":"Siguiente ➜";
+ const tit=`<div class="paso-tit">PASO ${k+1} DE ${PASOS.length}</div>`;
+ if(PASOS[k]==="nombre"){
+  c.innerHTML=`<div class="paso">${tit}<h3>👋 ¿Cómo te llamas?</h3><p class="ayuda">Como te dicen en la familia</p>
+   <input id="wNombre" maxlength="40" placeholder="Ej: Tía Esther" value="${esc(W.nombre)}" autocomplete="off">
+   <div class="grupo-t">Elige tu dibujito</div><div class="emojis" id="wEmojis">${EMOJIS.map(e=>`<button type="button" class="${e===W.emoji?"sel":""}">${e}</button>`).join("")}</div></div>`;
+  $$("#wEmojis button").forEach(b=>b.onclick=()=>{W.emoji=b.textContent;$$("#wEmojis button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
+  setTimeout(()=>{ if(!W.nombre) $("#wNombre").focus() },300);
+ }
+ if(PASOS[k]==="foto"){
+  const src=W.fotoPrev||(urlOk(W.foto)?W.foto:"");
+  c.innerHTML=`<div class="paso">${tit}<h3>📸 Tu foto</h3><p class="ayuda">Opcional. Así la familia te reconoce.</p>
+   <div class="wiz-foto">${src?`<img src="${esc(src)}" alt="">`:esc(W.emoji||"🙂")}</div>
+   <button type="button" class="b-oro grande-btn" onclick="$('#wFotoIn').click()">📷 ${src?"Cambiar foto":"Elegir o tomar foto"}</button>
+   <p class="ayuda" style="margin-top:10px">Si no quieres, toca <b>Siguiente</b> 👉</p></div>`;
+ }
+ if(PASOS[k]==="opciones"){
+  c.innerHTML=`<div class="paso">${tit}<h3>🎁 Tus 3 opciones de regalo</h3><p class="ayuda">Te regalarán <b>una</b> de estas. Precio entre <span class="precio">S/ 20 y S/ 50</span></p>
+   ${W.ops.map((o,i)=>`<div class="opcion-wiz ${o.texto?"lista":""} ${o.res?"reservada":""}"><div class="cab-op"><span class="op">${i+1}</span> Opción ${i+1} ${o.res?"· 🔒 ya elegida":""}</div>
+    <input data-op="${i}" data-c="texto" maxlength="80" placeholder="${IDEAS_OP[i]}" value="${esc(o.texto)}" ${o.res?"disabled":""}>
+    <input data-op="${i}" data-c="detalle" maxlength="140" placeholder="Talla, color o dónde venden (opcional)" value="${esc(o.detalle)}" ${o.res?"disabled":""}></div>`).join("")}
+   ${W.extra?`<p class="ayuda">Además tienes ${W.extra} opción(es) más en tu tarjeta.</p>`:""}</div>`;
+  $$("#wCuerpo [data-op]").forEach(inp=>inp.oninput=()=>{W.ops[inp.dataset.op][inp.dataset.c]=inp.value;inp.closest(".opcion-wiz").classList.toggle("lista",!!W.ops[inp.dataset.op].texto.trim())});
+ }
+ if(PASOS[k]==="tallas"){
+  const fila=(clave,lista)=>`<div class="chips-t" data-g="${clave}">${lista.map(v=>`<button type="button" class="${W.t[clave]===v?"sel":""}">${v}</button>`).join("")}</div>`;
+  c.innerHTML=`<div class="paso">${tit}<h3>📏 Tus tallas</h3><p class="ayuda">Toca tu talla. Si no sabes, déjalo vacío.</p>
+   <div class="grupo-t">👕 Polo / polera</div>${fila("polo",T_ROPA)}
+   <div class="grupo-t">🩳 Short / pantalón</div>${fila("short",T_ROPA)}
+   <div class="grupo-t">👟 Zapatillas / sandalias</div>${fila("calz",T_CALZ)}
+   <div class="grupo-t">✍️ Otra cosa (opcional)</div><input id="wOtras" maxlength="80" placeholder="Ej: anillo 7, colores que te gustan" value="${esc(W.t.otras)}">
+   <div class="grupo-t">💬 Algo que quieras decir (opcional)</div><input id="wNota" maxlength="140" placeholder="Ej: Nada de medias por favor 🧦❌" value="${esc(W.nota)}"></div>`;
+  $$("#wCuerpo .chips-t").forEach(gr=>gr.querySelectorAll("button").forEach(b=>b.onclick=()=>{const g=gr.dataset.g;W.t[g]=W.t[g]===b.textContent?"":b.textContent;gr.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x.textContent===W.t[g]));sonar("pop")}));
+  $("#wOtras").oninput=e=>W.t.otras=e.target.value; $("#wNota").oninput=e=>W.nota=e.target.value;
+ }
+ if(PASOS[k]==="listo"){
+  const ops=W.ops.filter(o=>o.texto.trim());
+  c.innerHTML=`<div class="paso">${tit}<h3>✅ ¿Todo bien?</h3><p class="ayuda">Revisa y toca <b>Guardar todo</b></p>
+   <div class="resumen"><p style="font-size:18px"><b>${esc(W.emoji||"🎁")} ${esc(W.nombre)}</b></p>
+   <p><b>Opciones:</b><br>${ops.length?ops.map((o,i)=>`${i+1}. ${esc(o.texto)}${o.detalle?` <small>(${esc(o.detalle)})</small>`:""}`).join("<br>"):"<i>Ninguna todavía</i>"}</p>
+   <p><b>Tallas:</b> ${esc(tallasTexto())||"<i>sin tallas</i>"}</p>${W.nota?`<p><b>Nota:</b> ${esc(W.nota)}</p>`:""}</div>
+   ${ops.length<3?`<p class="ayuda" style="color:var(--rojo);margin-top:10px">⚠️ Tienes ${ops.length} de 3 opciones. Puedes guardar igual y completar después.</p>`:""}</div>`;
+ }
+}
+function tallasTexto(){ const t=W.t, a=[]; if(t.polo)a.push("Polo/Polera "+t.polo); if(t.short)a.push("Short "+t.short); if(t.calz)a.push("Calzado "+t.calz); if((t.otras||"").trim())a.push(t.otras.trim()); return a.join(", ") }
+$("#wFotoIn").onchange=()=>{ const f=$("#wFotoIn").files[0]; if(!f) return; W.fotoFile=f; W.fotoPrev=URL.createObjectURL(f); pintarPaso(); sonar("exito") };
+$("#wAtras").onclick=()=>{ if(W.paso===0){dWizard.close();return} W.paso--; pintarPaso() };
+$("#wSig").onclick=async()=>{
+ const k=PASOS[W.paso];
+ if(k==="nombre"){
+  W.nombre=$("#wNombre").value.trim();
+  if(!W.nombre){toast("✍️ Escribe tu nombre");$("#wNombre").focus();sonar("error");return}
+  if(S.personas.some(p=>p.id!==W.pid && p.nombre.toLowerCase()===W.nombre.toLowerCase())){toast("Ya hay alguien llamado "+W.nombre+". Si eres tú, entra con tu nombre 🙂");sonar("error");return}
+  if(!W.emoji) W.emoji="🎁";
+ }
+ if(W.paso<PASOS.length-1){ W.paso++; pintarPaso(); sonar("click"); return }
+ await guardarWizard();
+};
+async function guardarWizard(){
+ const btn=$("#wSig"); btn.disabled=true; btn.textContent="Guardando…";
+ const nuevo=!W.pid, row={nombre:W.nombre,emoji:W.emoji||"🎁",tallas:tallasTexto(),nota:(W.nota||"").trim()};
+ const pid=W.pid||uid();
  const ok=await hacer(async()=>{
-  if(file){toast("Subiendo foto… 📤");row.foto_url=await api.subirFoto(file)}
-  if(personaEdit) await api.upd("personas",personaEdit,row);
-  else await api.add("personas",{id:uid(),orden:100+S.personas.length,foto_url:row.foto_url||"",...row});
- },personaEdit?"Guardado ✅":`¡${row.nombre} se unió a la misión! 🥳`);
- if(ok&&!personaEdit){ponerYo(row.nombre);confeti();trineo();decir(`¡Bienvenido, ${row.nombre}! Ahora agrega tus deseos 🎁`)}
- if(ok&&file) logro("paparazzi");
+  if(W.fotoFile){toast("Subiendo foto… 📤");row.foto_url=await api.subirFoto(W.fotoFile)}
+  if(nuevo) await api.add("personas",{id:pid,orden:100+S.personas.length,foto_url:row.foto_url||"",...row});
+  else await api.upd("personas",pid,row);
+  let n=0;
+  for(const o of W.ops){
+   n++; const texto=o.texto.trim(), detalle=o.detalle.trim();
+   if(o.res) continue;
+   if(o.id && !texto) await api.del("deseos",o.id);
+   else if(o.id) { const d=S.deseos.find(x=>x.id===o.id); if(d && (d.texto!==texto||(d.detalle||"")!==detalle)) await api.upd("deseos",o.id,{texto,detalle}) }
+   else if(texto) await api.add("deseos",{id:uid(),persona_id:pid,texto,detalle,foto_url:"",reservado_por:"",orden:n});
+  }
+ }, nuevo?`¡${W.nombre} se unió a la misión! 🥳`:"Guardado ✅");
+ btn.disabled=false;
+ if(!ok){ pintarPaso(); return }
+ dWizard.close(); sonar("exito"); confeti();
+ if(nuevo||!yo){ yo=W.nombre; localStorage.setItem("panes_yo",yo); render(); setTimeout(()=>logro("agente"),900) }
+ if(nuevo){ trineo(); decir(`¡Bienvenido, ${W.nombre}! 🎉 Ya estás en la lista`) }
+ if(W.fotoFile) setTimeout(()=>logro("paparazzi"),2700);
+ if(W.ops.some(o=>o.texto.trim())) setTimeout(()=>logro("deseoso"),nuevo?4500:1500);
+ setTimeout(irAMi,600);
 }
 function fotoRapida(pid){
  const inp=$("#fotoRapida"); inp.value="";
@@ -868,8 +1156,9 @@ async function reservar(id,btn){
  if(!necesitoNombre()) return;
  await cargar(true);
  const d=S.deseos.find(x=>x.id===id), p=S.personas.find(x=>x.id===d.persona_id);
- if(d.reservado_por){sonar("error");return toast("¡Uy! Alguien te ganó 😅")}
- const primero=!S.deseos.some(x=>x.persona_id===p.id&&x.reservado_por);
+ if(d.reservado_por || S.deseos.some(x=>x.persona_id===p.id&&x.reservado_por)){sonar("error");render();return toast(`¡Uy! ${p.nombre} ya tiene quién le regale 😅`)}
+ if(!confirm(`¿Vas a regalarle a ${p.nombre}:\n\n“${d.texto}”?\n\nPresupuesto: S/ 20 a S/ 50`)) return;
+ const primero=true;
  if(await hacer(()=>api.upd("deseos",id,{reservado_por:yo}),`🎉 Misión aceptada: “${d.texto}” para ${p.nombre}`)){
   sonar("exito"); confeti();
   const c=document.querySelector(`.card[data-id="${p.id}"]`); if(c){c.classList.add("sacude");setTimeout(()=>c.classList.remove("sacude"),600)}
@@ -877,7 +1166,7 @@ async function reservar(id,btn){
   const n=S.deseos.filter(x=>x.reservado_por===yo).length; logro("santa"); if(n>=3) setTimeout(()=>logro("santapro"),2600);
  }
 }
-async function soltar(id){ if(confirm("¿Seguro que ya no lo regalas? 🥲")) await hacer(()=>api.upd("deseos",id,{reservado_por:""}),"Liberado 🕊️") }
+async function soltar(id){ if(confirm("¿Quieres cambiar de opción? Se libera esta y podrás elegir otra.")) await hacer(()=>api.upd("deseos",id,{reservado_por:""}),"Liberado 🕊️") }
 async function borrarDeseo(id){ if(confirm("¿Borrar este deseo?")) await hacer(()=>api.del("deseos",id),"Borrado 🗑️") }
 
 /* ---------- Preguntas ---------- */
@@ -893,7 +1182,7 @@ async function guardarPreg(e){
 /* ---------- Ir a mi tarjeta ---------- */
 function irAMi(){
  if(!necesitoNombre()) return;
- const p=S.personas.find(x=>x.nombre===yo); if(!p) return abrirPersona();
+ const p=S.personas.find(x=>x.nombre===yo); if(!p) return abrirWizard();
  irA("lista"); filtro="todos"; $$("#filtros button").forEach(x=>x.classList.toggle("on",x.dataset.f==="todos")); $("#buscar").value=""; renderLista();
  const c=document.querySelector(`.card[data-id="${p.id}"]`);
  if(c){ c.scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>{c.classList.add("sacude");setTimeout(()=>c.classList.remove("sacude"),600)},500); sonar("pop") }
@@ -1007,8 +1296,9 @@ $("#btnSonido").textContent=sonido?"🔊":"🔇";
 luces(); cuenta(); setInterval(cuenta,1000);
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
 const listo=cargar().then(()=>$("#cargando").textContent=`${S.personas.length} expedientes listos ✅`);
+$("#aceptarGrande").onclick=()=>{ toggleLetra(true); $("#aceptar").click() };
 $("#aceptar").onclick=async()=>{
- ctx(); sonar("jingle");
+ ctx(); iniciarMusica();
  try{ if(typeof DeviceMotionEvent!=="undefined" && typeof DeviceMotionEvent.requestPermission==="function"){ if(await DeviceMotionEvent.requestPermission()==="granted") activarAgitar() } else activarAgitar() }catch(e){}
  $("#splash").classList.add("fuera"); confeti(30);
  await listo;

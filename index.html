@@ -115,7 +115,7 @@ a{color:inherit}
 .cab{display:flex;align-items:center;gap:12px}
 .avatar{position:relative;width:72px;height:72px;flex:none;cursor:pointer;touch-action:manipulation}
 .avatar .cara{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fff,#ffeccc);border:3px solid var(--oro);display:grid;place-items:center;font-size:40px;overflow:hidden;transition:transform .3s}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
 .avatar .gorro{position:absolute;top:-19px;left:-7px;font-size:33px;transform:rotate(-22deg);pointer-events:none;transition:transform .3s}
 .avatar:hover .gorro{transform:rotate(-35deg) translateY(-4px)}
 .avatar.gira .cara{animation:giro .7s ease}
@@ -1153,7 +1153,7 @@ document.addEventListener("click",e=>{
  const av=e.target.closest(".avatar");
  if(av){
   const p=S.personas.find(x=>x.id===av.dataset.p);
-  if(e.target.closest(".cam")){fotoRapida(p.id);return}
+  if(e.target.closest(".cam")){ menuFoto(p); return }
   av.classList.remove("gira"); void av.offsetWidth; av.classList.add("gira");
   const card=av.closest(".card"); card.querySelectorAll(".burbuja").forEach(b=>b.remove());
   const b=document.createElement("div"); b.className="burbuja"; b.textContent=azar(CHISTES);
@@ -1167,13 +1167,15 @@ document.addEventListener("click",e=>{
 /* ---------- Acomodar foto (recorte en círculo) ---------- */
 function recortar(file){
  return new Promise(res=>{
-  const img=new Image(), url=URL.createObjectURL(file), cv=$("#rcCanvas"), g=cv.getContext("2d"), C=cv.width;
+  const esUrl=typeof file==="string", img=new Image(), url=esUrl?(file.startsWith("https://")?file+(file.includes("?")?"&":"?")+"r="+Date.now():file):URL.createObjectURL(file), cv=$("#rcCanvas"), g=cv.getContext("2d"), C=cv.width;
+  if(esUrl && !file.startsWith("data:")) img.crossOrigin="anonymous";
   let z=1, ox=0, oy=0, base=1, drag=null, punteros=new Map(), pinch=null;
-  const lim=()=>{ const s=base*z, dw=img.width*s, dh=img.height*s; ox=Math.max(-(dw-C)/2,Math.min((dw-C)/2,ox)); oy=Math.max(-(dh-C)/2,Math.min((dh-C)/2,oy)); return [dw,dh] };
-  const dibujar=()=>{ const [dw,dh]=lim(); g.fillStyle="#fff"; g.fillRect(0,0,C,C); g.drawImage(img,C/2-dw/2+ox,C/2-dh/2+oy,dw,dh) };
+  // se puede mover más allá del borde (hasta 40% del círculo) para centrar caras que están en la orilla de la foto
+  const lim=()=>{ const s=base*z, dw=img.width*s, dh=img.height*s, ex=C*.4; ox=Math.max(-(dw-C)/2-ex,Math.min((dw-C)/2+ex,ox)); oy=Math.max(-(dh-C)/2-ex,Math.min((dh-C)/2+ex,oy)); return [dw,dh] };
+  const dibujar=()=>{ const [dw,dh]=lim(); const gr=g.createLinearGradient(0,0,0,C); gr.addColorStop(0,"#fdf3e1"); gr.addColorStop(1,"#f3e2c4"); g.fillStyle=gr; g.fillRect(0,0,C,C); g.drawImage(img,C/2-dw/2+ox,C/2-dh/2+oy,dw,dh) };
   img.onload=()=>{
    base=Math.max(C/img.width,C/img.height); z=1; ox=0;
-   const dh=img.height*base; oy=dh>C?(dh-C)/2*0.55:0; // fotos verticales: mostrar más la parte de arriba (la cara)
+   oy=0; // centrada; la persona la mueve con el dedo
    $("#rcZoom").value=1; dibujar(); dRecorte.showModal();
   };
   img.onerror=()=>{ toast("😵 No se pudo abrir esa foto"); res(null) };
@@ -1186,9 +1188,9 @@ function recortar(file){
   caja.onpointerup=caja.onpointercancel=e=>{ punteros.delete(e.pointerId); if(punteros.size<2) pinch=null; drag=punteros.size===1?[...punteros.values()][0]:null };
   caja.onwheel=e=>{ e.preventDefault(); z=Math.max(1,Math.min(3,z*(e.deltaY<0?1.08:.93))); $("#rcZoom").value=z; dibujar() };
   $("#rcZoom").oninput=e=>{ z=+e.target.value; dibujar() };
-  const fin=v=>{ dRecorte.close(); URL.revokeObjectURL(url); res(v) };
+  const fin=v=>{ dRecorte.close(); if(!esUrl) URL.revokeObjectURL(url); res(v) };
   $("#rcCancel").onclick=()=>fin(null);
-  $("#rcOk").onclick=()=>cv.toBlob(b=>fin(b),"image/jpeg",.9);
+  $("#rcOk").onclick=()=>{ try{ cv.toBlob(b=>fin(b),"image/jpeg",.9) }catch(e){ toast("😵 No se pudo acomodar esa foto. Elígela otra vez con «Cambiar foto»"); fin(null) } };
  });
 }
 
@@ -1274,8 +1276,10 @@ function pintarPaso(){
   const src=W.fotoPrev||(urlOk(W.foto)?W.foto:"");
   c.innerHTML=`<div class="paso">${tit}<h3>📸 Tu foto</h3><p class="ayuda">Opcional. Así la familia te reconoce.</p>
    <div class="wiz-foto">${src?`<img src="${esc(src)}" alt="">`:esc(W.emoji||"🙂")}</div>
-   <button type="button" class="b-oro grande-btn" onclick="$('#wFotoIn').click()">📷 ${src?"Cambiar foto":"Elegir o tomar foto"}</button>
+   ${src?`<button type="button" class="b-verde grande-btn" id="wAcomodar">✂️ Acomodar esta foto</button>`:""}
+   <button type="button" class="b-oro grande-btn" onclick="$('#wFotoIn').click()">📷 ${src?"Cambiar por otra foto":"Elegir o tomar foto"}</button>
    <p class="ayuda" style="margin-top:10px">Si no quieres, toca <b>Siguiente</b> 👉</p></div>`;
+  if(src) $("#wAcomodar").onclick=async()=>{ const b=await recortar(src); if(!b) return; W.fotoFile=b; W.fotoPrev=URL.createObjectURL(b); pintarPaso(); sonar("exito") };
  }
  if(PASOS[k]==="opciones"){
   c.innerHTML=`<div class="paso">${tit}<h3>🎁 Tus 3 opciones de regalo</h3><p class="ayuda">Te regalarán <b>una</b> de estas. Precio entre <span class="precio">S/ 20 y S/ 50</span></p>
@@ -1366,6 +1370,10 @@ async function guardarWizard(){
  if(W.ops.some(o=>o.texto.trim())) setTimeout(()=>logro("deseoso"),nuevo?4500:1500);
  setTimeout(irAMi,600);
  if(nuevo) setTimeout(()=>mostrarGuia(false),2200);
+}
+function menuFoto(p){
+ if(!urlOk(p.foto_url)) return fotoRapida(p.id);
+ abrirWizard(p.id); W.paso=1; pintarPaso();
 }
 function fotoRapida(pid){
  const inp=$("#fotoRapida"); inp.value="";

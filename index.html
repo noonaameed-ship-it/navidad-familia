@@ -86,7 +86,7 @@ button:hover{transform:translateY(-2px)}button:active{transform:scale(.94)}
 @keyframes latir{50%{transform:scale(1.07)}}
 .nota{font-size:13px;color:var(--gris);font-style:italic;margin:4px 0 8px}
 ul.deseos{list-style:none;padding:0;margin:8px 0}
-.deseo{display:flex;gap:8px;align-items:flex-start;padding:9px;border-radius:12px;margin-bottom:7px;background:#fff;border:1px solid #efe3cf;transition:background .3s}
+.deseo{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;padding:9px;border-radius:12px;margin-bottom:7px;background:#fff;border:1px solid #efe3cf;transition:background .3s}
 .deseo .txt{flex:1;font-size:15px;min-width:0}.deseo .det{display:block;font-size:12.5px;color:var(--gris);margin-top:2px}
 .deseo .ref{width:100%;max-height:200px;object-fit:contain;border-radius:10px;margin-top:6px;background:#f4f4f4;cursor:zoom-in}
 .deseo.reservado{background:#e7f5ec;border-color:#b9e0c7}
@@ -141,6 +141,18 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .confeti{position:fixed;top:-30px;z-index:60;pointer-events:none;font-size:24px;animation:caer 2.4s linear forwards}
 @keyframes caer{to{transform:translateY(110vh) rotate(720deg)}}
 .subiendo{opacity:.5;pointer-events:none}
+.ia{flex-basis:100%;display:flex;gap:10px;margin-top:2px;padding:8px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,#fff),#fff);border:1px dashed color-mix(in srgb,var(--c) 45%,#fff)}
+.ia-ilus{flex:none;width:58px;height:58px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#ffffff55,transparent 45%),var(--c);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 3px 0 #0002}
+.ia-ilus::after{content:"✨";position:absolute;top:2px;right:4px;font-size:12px;animation:brillito 1.8s infinite}
+.ia-ilus span{font-size:32px;animation:menear 2.4s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0004)}
+@keyframes menear{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.1)}}
+@keyframes brillito{50%{opacity:.2;transform:scale(.6)}}
+.ia-txt{flex:1;min-width:0}
+.ia-tit{font-size:11.5px;font-weight:700;color:var(--c);margin-bottom:4px}
+.ia-ideas{display:flex;flex-wrap:wrap;gap:4px}
+.ia-ideas span{font-size:11.5px;background:#fff;border:1px solid #eadfcd;border-radius:99px;padding:2px 8px}
+.ia-tiendas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ia-tiendas a{font-size:11.5px;font-weight:700;color:#fff;background:var(--c);text-decoration:none;border-radius:99px;padding:4px 9px}
 .dock{display:none}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .dlg input,.dlg select,.dlg textarea,.filtro input{font-size:16px} /* evita el zoom raro de iPhone */
@@ -479,9 +491,43 @@ function itemDeseo(d,p){
  if(d.reservado_por) estado = mio?`<span class="sello">🎅 Lo regalas tú</span>`:`<span class="sello">🤫 Alguien ya lo reservó</span>`;
  const boton = d.reservado_por ? (mio?`<button class="mini b-gris" onclick="soltar('${d.id}')">Soltar</button>`:"")
    : (esElFestejado?"":`<button class="mini b-rojo" onclick="reservar('${d.id}')">🎁 Lo regalo yo</button>`);
- const foto = urlOk(d.foto_url)?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:"";
- return `<li class="deseo ${d.reservado_por?"reservado":""}"><div class="txt"><span class="t">${esc(d.texto)}</span>${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}${estado}${foto}</div><div class="col">${boton}${!d.reservado_por?`<button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button>`:""}</div></li>`;
+ const foto = urlOk(d.foto_url)?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:(d.reservado_por?"":tarjetaIA(d));
+ return `<li class="deseo ${d.reservado_por?"reservado":""}"><div class="txt"><span class="t">${esc(d.texto)}</span>${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}${estado}${urlOk(d.foto_url)?foto:""}</div><div class="col">${boton}${!d.reservado_por?`<button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button>`:""}</div>${urlOk(d.foto_url)?"":foto}</li>`;
 }
+/* ---------- "La IA sugiere": ideas cuando no subieron foto ---------- */
+const CATALOGO = [
+ [/juego de mesa|juego/i,"🎲","#7c3aed",["UNO o Jenga (barato y para todos)","Monopoly / Cranium familiar","Dobble o Pictionary"],"juego de mesa familiar"],
+ [/libro|dostoiev|bukowski|frankl|coelho/i,"📚","#92400e",["Edición de bolsillo","Versión ilustrada","Combo de 2 libros cortos"],null],
+ [/perfume|colonia/i,"🧴","#be185d",["Colonia fresca (más barata)","Set mini de perfumes","Desodorante + body splash"],"perfume hombre"],
+ [/brocha|maquillaje/i,"💄","#db2777",["Set de 10 brochas con estuche","Esponjitas tipo beauty blender","Brochas + organizador"],"set brochas maquillaje"],
+ [/tobillera/i,"✨","#ca8a04",["Tobillera dorada con dijes","Set de 3 tobilleras finas","Pulsera a juego"],"tobillera dorada"],
+ [/zapatilla/i,"👟","#111827",["Zapatilla urbana negra","Zapatilla de lona negra","Zapatilla deportiva básica"],"zapatilla negra hombre"],
+ [/sandalia|chalita/i,"🩴","#0e7490",["Sandalia con velcro (cómoda)","Chalas tipo slide","Sandalia ortopédica suave"],"sandalias"],
+ [/short|chort/i,"🩳","#1f2937",["Short de algodón negro","Short deportivo dry-fit","Short de drill"],"short negro"],
+ [/polera/i,"👕","#0f766e",["Polera de algodón fresca","Polera dry-fit deportiva","Pack de 2 poleras"],"polera algodon"],
+ [/polo con cuello|cuello/i,"👔","#7f1d1d",["Polo pique color vino","Polo cuello camisero","Polo de algodón con cuello"],"polo pique cuello vino"],
+ [/polo|camiseta|prenda/i,"👕","#374151",["Polo básico de algodón","Pack de 3 polos lisos","Polo oversize"],"polo basico algodon"]
+];
+function sugerencia(d){
+ const t=d.texto+" "+(d.detalle||"");
+ const hit=CATALOGO.find(c=>c[0].test(t)) || [null,"🎁","#c8102e",["Algo parecido a lo que pidió","Una tarjeta de regalo","Pregúntale su talla y color 😉"],null];
+ const talla=(t.match(/talla\s*([A-Z0-9]{1,3})/i)||[])[1];
+ const q=(hit[4]||d.texto.replace(/^libro:\s*/i,"libro "))+(talla&&!/libro/i.test(t)?" talla "+talla:"");
+ return {emo:hit[1],color:hit[2],ideas:hit[3],q};
+}
+function tarjetaIA(d){
+ const s=sugerencia(d), q=encodeURIComponent(s.q);
+ return `<div class="ia" style="--c:${s.color}">
+   <div class="ia-ilus"><span>${s.emo}</span></div>
+   <div class="ia-txt"><div class="ia-tit">🤖 No subió foto · la IA sugiere:</div>
+    <div class="ia-ideas">${s.ideas.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <div class="ia-tiendas">
+     <a href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">🔎 Google</a>
+     <a href="https://listado.mercadolibre.com.pe/${encodeURIComponent(s.q.replace(/\s+/g,"-"))}" target="_blank" rel="noopener">🛒 Mercado Libre</a>
+     <a href="https://www.falabella.com.pe/falabella-pe/search?Ntt=${q}" target="_blank" rel="noopener">🛍️ Falabella</a>
+    </div></div></div>`;
+}
+
 function renderGaleria(){
  const g=$("#galeria"); const fotos=S.galeria||[];
  g.innerHTML = fotos.length? fotos.map((x,k)=>`<div class="polaroid" style="--r:${(k%2?1:-1)*(2+k%4)}deg" data-zoom-src="${esc(x.foto_url)}">${urlOk(x.foto_url)?`<img src="${esc(x.foto_url)}" alt="">`:""}<span>${esc(x.texto||"📸")}</span><button class="x" title="Borrar" onclick="event.stopPropagation();borrarGaleria('${x.id}')">✕</button></div>`).join("")

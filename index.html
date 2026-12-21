@@ -115,7 +115,7 @@ a{color:inherit}
 .cab{display:flex;align-items:center;gap:12px}
 .avatar{position:relative;width:72px;height:72px;flex:none;cursor:pointer;touch-action:manipulation}
 .avatar .cara{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fff,#ffeccc);border:3px solid var(--oro);display:grid;place-items:center;font-size:40px;overflow:hidden;transition:transform .3s}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .avatar .gorro{position:absolute;top:-19px;left:-7px;font-size:33px;transform:rotate(-22deg);pointer-events:none;transition:transform .3s}
 .avatar:hover .gorro{transform:rotate(-35deg) translateY(-4px)}
 .avatar.gira .cara{animation:giro .7s ease}
@@ -231,6 +231,18 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
 .dlg label{display:block;font-size:13px;font-weight:800;margin:12px 0 5px}
 .dlg input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #ddc9ab;border-radius:12px;background:#fff}
 .dlg .pie{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.recorte{width:min(260px,70vw);aspect-ratio:1;margin:8px auto 10px;border-radius:50%;overflow:hidden;border:5px solid var(--oro);touch-action:none;cursor:grab;box-shadow:0 6px 0 #0002;background:#eee}
+.recorte canvas{width:100%;height:100%;display:block}
+.zoom-fila{display:flex;align-items:center;gap:10px;font-size:22px}
+.zoom-fila input{flex:1;accent-color:#15803d;height:28px}
+.guia-emo{font-size:72px;text-align:center;display:block;animation:menear 2.4s ease-in-out infinite}
+.guia-txt{font-size:17px;text-align:center;line-height:1.45;margin:8px 0 4px}
+.ayuda-btn{display:block;margin:12px auto 0;background:#e0f2fe;color:#075985;box-shadow:0 3px 0 #bae6fd;font-size:15px;padding:10px 16px}
+.paso-ayuda{font-size:15px;background:#fff4d1;border-radius:12px;padding:9px 12px;line-height:1.35}
+.no-estoy{margin-top:14px;border-top:2px dashed #e7d7bf;padding-top:12px;text-align:center;font-size:14.5px;color:var(--gris)}
+.no-estoy button{display:block;width:100%;margin-top:6px;padding:13px;font-size:15.5px}
+.sugerencia{margin-top:10px;background:#ecfdf5;border:2.5px solid #86efac;border-radius:14px;padding:10px 12px;font-size:15px;animation:pop .25s}
+.sugerencia button{display:block;width:100%;margin-top:8px;padding:12px;font-size:16px}
 .lista-nombres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .lista-nombres button{background:#fff;border:1.5px solid #ddc9ab;font-weight:700;font-size:14.5px;box-shadow:0 3px 0 #ddc9ab;padding:12px 8px}
 .emojis{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
@@ -459,6 +471,7 @@ body.grande .card{animation:none}
    <li><b class="n">3</b><span>Presupuesto: <span class="precio">S/ 20 a S/ 50</span>. Si quieres dar más, ya es cosa tuya 😉</span></li>
    <li><b class="n">4</b><span>Lo que te van a regalar <b>a ti</b> es sorpresa: no lo vas a ver 🤫</span></li>
   </ol>
+  <button class="ayuda-btn" onclick="mostrarGuia(true)">❓ ¿Cómo funciona? Ver la guía</button>
  </section>
  <div id="avisoYo"></div>
 
@@ -559,10 +572,14 @@ body.grande .card{animation:none}
 
 <!-- Diálogos -->
 <dialog id="dRegistro"><div class="dlg">
- <h3>🕵️ Identifícate, agente</h3>
- <div style="font-size:14px">Toca tu nombre. Si no estás, regístrate (sin contraseña).</div>
+ <h3>👋 ¿Quién eres?</h3>
+ <div class="paso-ayuda"><b>Si tu nombre está aquí abajo, tócalo.</b><br>No necesitas registrarte otra vez 🙂</div>
  <div class="lista-nombres" id="listaNombres"></div>
- <div class="pie"><button class="b-gris" onclick="dRegistro.close()">Solo miro 👀</button><button class="b-oro" onclick="dRegistro.close();abrirWizard()">➕ Registrarme</button></div>
+ <div class="no-estoy">
+  <div>¿No encuentras tu nombre?</div>
+  <button class="b-oro" onclick="dRegistro.close();abrirWizard()">➕ No estoy en la lista, registrarme</button>
+  <button class="b-gris" onclick="dRegistro.close()" style="margin-top:8px">Solo quiero mirar 👀</button>
+ </div>
 </div></dialog>
 
 <dialog id="dWizard"><form class="dlg" method="dialog" onsubmit="return false">
@@ -594,6 +611,19 @@ body.grande .card{animation:none}
 </form></dialog>
 
 
+<dialog id="dRecorte"><div class="dlg">
+ <h3>✂️ Acomoda tu foto</h3>
+ <div class="paso-ayuda">👆 <b>Arrastra la foto</b> con el dedo para que tu cara quede dentro del círculo. Con la barra la <b>acercas o alejas</b>.</div>
+ <div class="recorte" id="rcCaja"><canvas id="rcCanvas" width="520" height="520"></canvas></div>
+ <div class="zoom-fila"><span>➖</span><input type="range" id="rcZoom" min="1" max="3" step="0.01" value="1" aria-label="Acercar"><span>➕</span></div>
+ <div class="pie"><button class="b-gris" id="rcCancel">Cancelar</button><button class="b-verde" id="rcOk">✅ Usar esta foto</button></div>
+</div></dialog>
+<dialog id="dGuia"><div class="dlg">
+ <div class="pasos" id="gPasos"></div>
+ <div id="gCuerpo"></div>
+ <button class="leer" id="gLeer" style="display:block;margin:6px auto 0">🔈 Escuchar</button>
+ <div class="wiz-pie"><button type="button" class="b-gris" id="gAtras">⬅ Atrás</button><button type="button" class="b-verde" id="gSig">Siguiente ➜</button></div>
+</div></dialog>
 <dialog id="zoom" onclick="zoom.close()"><img id="zoomImg" alt=""></dialog>
 <input type="file" id="fotoRapida" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
@@ -715,6 +745,14 @@ function achicar(file,max){
 
 let S={personas:[],deseos:[],preguntas:[],galeria:[],juego:[],frases:[]};
 let yo=localStorage.getItem("panes_yo")||localStorage.getItem("navidad_yo")||"";
+let yoId=localStorage.getItem("panes_yo_id")||"";
+// La página recuerda a cada uno por su ficha (id), así cambiar el nombre no "olvida" a la persona
+function syncYo(){
+ let p=yoId && S.personas.find(x=>x.id===yoId);
+ if(!p && yo) p=S.personas.find(x=>x.nombre===yo) || S.personas.find(x=>normal(x.nombre)===normal(yo));
+ if(p){ yo=p.nombre; yoId=p.id; localStorage.setItem("panes_yo",yo); localStorage.setItem("panes_yo_id",yoId) }
+}
+function normal(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ ]/g,"").replace(/\s+/g," ").trim() }
 let firma="", filtro="todos", tab="lista";
 const OPCIONALES=["juego","frases"]; // si aún no corriste el SQL nuevo, la página igual funciona
 let faltanTablas=false;
@@ -724,7 +762,7 @@ async function cargar(silencioso){
   const tablas=["personas","deseos","preguntas","galeria","juego","frases"];
   const res=await Promise.all(tablas.map(t=>api.all(t).catch(e=>{ if(OPCIONALES.includes(t)){faltanTablas=true;return t==="frases"?SEMILLA.frases:[]} throw e })));
   const f=JSON.stringify(res); if(f===firma) return; firma=f;
-  tablas.forEach((t,i)=>S[t]=res[i]); render();
+  tablas.forEach((t,i)=>S[t]=res[i]); syncYo(); render();
  }catch(e){console.error(e); if(!silencioso) toast("😵 No se pudo cargar. Revisa la conexión.")}
 }
 async function hacer(fn,msg){try{await fn();await cargar(true);if(msg)toast(msg);return true}catch(e){console.error(e);toast("😵 No se guardó: "+(e.message||"").slice(0,70));sonar("error");return false}}
@@ -1126,14 +1164,67 @@ document.addEventListener("click",e=>{
  if(e.target.closest("button")) sonar("click");
 });
 
+/* ---------- Acomodar foto (recorte en círculo) ---------- */
+function recortar(file){
+ return new Promise(res=>{
+  const img=new Image(), url=URL.createObjectURL(file), cv=$("#rcCanvas"), g=cv.getContext("2d"), C=cv.width;
+  let z=1, ox=0, oy=0, base=1, drag=null, punteros=new Map(), pinch=null;
+  const lim=()=>{ const s=base*z, dw=img.width*s, dh=img.height*s; ox=Math.max(-(dw-C)/2,Math.min((dw-C)/2,ox)); oy=Math.max(-(dh-C)/2,Math.min((dh-C)/2,oy)); return [dw,dh] };
+  const dibujar=()=>{ const [dw,dh]=lim(); g.fillStyle="#fff"; g.fillRect(0,0,C,C); g.drawImage(img,C/2-dw/2+ox,C/2-dh/2+oy,dw,dh) };
+  img.onload=()=>{
+   base=Math.max(C/img.width,C/img.height); z=1; ox=0;
+   const dh=img.height*base; oy=dh>C?(dh-C)/2*0.55:0; // fotos verticales: mostrar más la parte de arriba (la cara)
+   $("#rcZoom").value=1; dibujar(); dRecorte.showModal();
+  };
+  img.onerror=()=>{ toast("😵 No se pudo abrir esa foto"); res(null) };
+  img.src=url;
+  const caja=$("#rcCaja"), esc_=()=>C/caja.getBoundingClientRect().width;
+  caja.onpointerdown=e=>{ caja.setPointerCapture(e.pointerId); punteros.set(e.pointerId,[e.clientX,e.clientY]); if(punteros.size===2){ const [a,b]=[...punteros.values()]; pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z} } else drag=[e.clientX,e.clientY] };
+  caja.onpointermove=e=>{ if(!punteros.has(e.pointerId)) return; punteros.set(e.pointerId,[e.clientX,e.clientY]);
+   if(pinch&&punteros.size===2){ const [a,b]=[...punteros.values()]; z=Math.max(1,Math.min(3,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d)); $("#rcZoom").value=z; dibujar(); return }
+   if(drag){ const k=esc_(); ox+=(e.clientX-drag[0])*k; oy+=(e.clientY-drag[1])*k; drag=[e.clientX,e.clientY]; dibujar() } };
+  caja.onpointerup=caja.onpointercancel=e=>{ punteros.delete(e.pointerId); if(punteros.size<2) pinch=null; drag=punteros.size===1?[...punteros.values()][0]:null };
+  caja.onwheel=e=>{ e.preventDefault(); z=Math.max(1,Math.min(3,z*(e.deltaY<0?1.08:.93))); $("#rcZoom").value=z; dibujar() };
+  $("#rcZoom").oninput=e=>{ z=+e.target.value; dibujar() };
+  const fin=v=>{ dRecorte.close(); URL.revokeObjectURL(url); res(v) };
+  $("#rcCancel").onclick=()=>fin(null);
+  $("#rcOk").onclick=()=>cv.toBlob(b=>fin(b),"image/jpeg",.9);
+ });
+}
+
+/* ---------- Guía para usar la página sola ---------- */
+const GUIA=[
+ ["🎄","¡Bienvenido!","Esta página es para el <b>intercambio de regalos</b> de la familia. Te explico cómo usarla en 3 pasos muy fáciles."],
+ ["📝","Paso 1: tu tarjeta","Revisa que tu tarjeta tenga <b>tus 3 opciones</b> de regalo y <b>tus tallas</b>. Si te falta algo, arriba sale un botón amarillo que dice <b>«Completar»</b>."],
+ ["🔍","Paso 2: busca a tu persona","Busca a la persona que te tocó: <b>escribe su nombre</b> en el buscador o <b>toca su bolita</b> en el árbol."],
+ ["🎁","Paso 3: elige su regalo","Elige <b>1 de sus 3 opciones</b> y toca el botón rojo <b>«Yo le regalo esto»</b>.<br>Presupuesto: <b>S/ 20 a S/ 50</b>. ¡Y listo!"],
+ ["🤫","Todo es secreto","Nadie ve quién regala qué. Lo que te van a regalar <b>a ti</b> es sorpresa.<br>Si te pierdes, toca <b>«¿Cómo funciona?»</b> en las reglas."]
+];
+let gPaso=0;
+function mostrarGuia(forzar){
+ if(!forzar && localStorage.getItem("panes_guia")) return;
+ if(document.querySelector("dialog[open]") && !forzar){ setTimeout(()=>mostrarGuia(false),1500); return }
+ gPaso=0; pintarGuia(); dGuia.showModal();
+}
+function pintarGuia(){
+ const [e,t,x]=GUIA[gPaso];
+ $("#gPasos").innerHTML=GUIA.map((_,i)=>`<i class="${i<=gPaso?"on":""}"></i>`).join("");
+ $("#gCuerpo").innerHTML=`<div class="paso"><span class="guia-emo">${e}</span><h3>${t}</h3><div class="guia-txt">${x}</div></div>`;
+ $("#gAtras").textContent=gPaso===0?"Cerrar":"⬅ Atrás";
+ $("#gSig").textContent=gPaso===GUIA.length-1?"👍 ¡Entendido!":"Siguiente ➜";
+}
+$("#gAtras").onclick=()=>{ if(gPaso===0){ localStorage.setItem("panes_guia","1"); dGuia.close(); return } gPaso--; pintarGuia() };
+$("#gSig").onclick=()=>{ if(gPaso<GUIA.length-1){ gPaso++; pintarGuia(); sonar("click"); return } localStorage.setItem("panes_guia","1"); dGuia.close(); sonar("exito"); if(yo) setTimeout(irAMi,300) };
+$("#gLeer").onclick=()=>{ if(!("speechSynthesis" in window)) return; const d=document.createElement("div"); d.innerHTML=GUIA[gPaso][1]+". "+GUIA[gPaso][2]; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(d.textContent.replace("S/ 20 a S/ 50","20 a 50 soles")); u.lang="es-PE"; u.rate=.9; speechSynthesis.speak(u) };
+
 /* ---------- Identidad ---------- */
 function abrirRegistro(){
  const l=$("#listaNombres"); l.innerHTML="";
  S.personas.forEach(p=>{const b=document.createElement("button");b.textContent=(p.emoji||"🎁")+" "+p.nombre;b.onclick=()=>{ponerYo(p.nombre);dRegistro.close()};l.appendChild(b)});
- if(yo){const b=document.createElement("button");b.textContent="🚪 Salir";b.style.gridColumn="1/-1";b.onclick=()=>{yo="";localStorage.removeItem("panes_yo");localStorage.removeItem("navidad_yo");render();dRegistro.close();toast("Sesión cerrada 👋")};l.appendChild(b)}
+ if(yo){const b=document.createElement("button");b.textContent="🚪 Salir";b.style.gridColumn="1/-1";b.onclick=()=>{yo="";yoId="";localStorage.removeItem("panes_yo");localStorage.removeItem("panes_yo_id");localStorage.removeItem("navidad_yo");render();dRegistro.close();toast("Listo, ya no estás identificado 👋")};l.appendChild(b)}
  dRegistro.showModal();
 }
-function ponerYo(n){ yo=n; localStorage.setItem("panes_yo",yo); render(); toast(`Bienvenido, agente ${yo} 🕵️`); sonar("jingle"); confeti(14); setTimeout(()=>logro("agente"),900) }
+function ponerYo(n){ yo=n; const p=S.personas.find(x=>x.nombre===n); yoId=p?.id||""; localStorage.setItem("panes_yo",yo); localStorage.setItem("panes_yo_id",yoId); render(); toast(`Bienvenido, agente ${yo} 🕵️`); sonar("jingle"); confeti(14); setTimeout(()=>logro("agente"),900); setTimeout(()=>mostrarGuia(false),1600) }
 function necesitoNombre(){ if(yo) return true; abrirRegistro(); toast("Primero identifícate 🕵️"); return false }
 
 /* ---------- Registro paso a paso ---------- */
@@ -1170,9 +1261,12 @@ function pintarPaso(){
  if(PASOS[k]==="nombre"){
   c.innerHTML=`<div class="paso">${tit}<h3>👋 ¿Cómo te llamas?</h3><p class="ayuda">Como te dicen en la familia</p>
    <input id="wNombre" maxlength="40" placeholder="Ej: Tía Esther" value="${esc(W.nombre)}" autocomplete="off">
+   <div id="wSugiere"></div>
    <div class="grupo-t">Eres…</div><div class="chips-t" id="wGenero"><button type="button" data-g="F" class="${W.genero==="F"?"sel":""}">👩 Mujer</button><button type="button" data-g="M" class="${W.genero==="M"?"sel":""}">👨 Hombre</button></div>
    <div class="grupo-t">Elige tu dibujito</div><div class="emojis" id="wEmojis">${EMOJIS.map(e=>`<button type="button" class="${e===W.emoji?"sel":""}">${e}</button>`).join("")}</div></div>`;
   $$("#wEmojis button").forEach(b=>b.onclick=()=>{W.emoji=b.textContent;$$("#wEmojis button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
+  $("#wNombre").oninput=()=>sugerirExistente($("#wNombre").value);
+  sugerirExistente(W.nombre);
   $$("#wGenero button").forEach(b=>b.onclick=()=>{W.genero=b.dataset.g;$$("#wGenero button").forEach(x=>x.classList.toggle("sel",x===b));sonar("pop")});
   setTimeout(()=>{ if(!W.nombre) $("#wNombre").focus() },300);
  }
@@ -1212,14 +1306,25 @@ function pintarPaso(){
  }
 }
 function tallasTexto(){ const t=W.t, a=[]; if(t.polo)a.push("Polo/Polera "+t.polo); if(t.short)a.push("Short "+t.short); if(t.calz)a.push("Calzado "+t.calz); if((t.otras||"").trim())a.push(t.otras.trim()); return a.join(", ") }
-$("#wFotoIn").onchange=()=>{ const f=$("#wFotoIn").files[0]; if(!f) return; W.fotoFile=f; W.fotoPrev=URL.createObjectURL(f); pintarPaso(); sonar("exito") };
+$("#wFotoIn").onchange=async()=>{ const f=$("#wFotoIn").files[0]; $("#wFotoIn").value=""; if(!f) return; const b=await recortar(f); if(!b) return; W.fotoFile=b; W.fotoPrev=URL.createObjectURL(b); pintarPaso(); sonar("exito") };
+function parecidos(nombre){
+ const n=normal(nombre).replace(/^(tia|tio|prima|primo|mama|papa|abuela|abuelo|sra|sr) /,""); if(n.length<3) return [];
+ return S.personas.filter(p=>{ if(p.id===W.pid) return false; const m=normal(p.nombre).replace(/^(tia|tio|prima|primo|mama|papa|abuela|abuelo|sra|sr) /,"").replace(/s$/,"");
+  return m===n || m.startsWith(n) || n.startsWith(m) || m.split(" ").some(w=>w.length>=4&&n.split(" ").includes(w)) || (n.length>=4&&m.length>=4&&n.slice(0,4)===m.slice(0,4)) });
+}
+function sugerirExistente(nombre){
+ const box=$("#wSugiere"); if(!box) return; if(W.pid){box.innerHTML="";return}
+ const ps=parecidos(nombre).slice(0,2);
+ box.innerHTML=ps.map(p=>`<div class="sugerencia">👀 <b>${esc(p.emoji||"")} ${esc(p.nombre)}</b> ya está en la lista. ¿Eres tú?<button type="button" class="b-verde" data-pid="${p.id}">Sí, soy ${esc(p.nombre)} 👉 entrar</button></div>`).join("");
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const p=S.personas.find(x=>x.id===b.dataset.pid); dWizard.close(); ponerYo(p.nombre); setTimeout(irAMi,500); setTimeout(()=>mostrarGuia(false),1400) });
+}
 $("#wAtras").onclick=()=>{ if(W.paso===0){dWizard.close();return} W.paso--; pintarPaso() };
 $("#wSig").onclick=async()=>{
  const k=PASOS[W.paso];
  if(k==="nombre"){
   W.nombre=$("#wNombre").value.trim();
   if(!W.nombre){toast("✍️ Escribe tu nombre");$("#wNombre").focus();sonar("error");return}
-  if(S.personas.some(p=>p.id!==W.pid && p.nombre.toLowerCase()===W.nombre.toLowerCase())){toast("Ya hay alguien llamado "+W.nombre+". Si eres tú, entra con tu nombre 🙂");sonar("error");return}
+  if(S.personas.some(p=>p.id!==W.pid && normal(p.nombre)===normal(W.nombre))){sugerirExistente(W.nombre);toast("👆 Ese nombre ya está en la lista. Si eres tú, toca el botón verde");sonar("error");return}
   if(!W.emoji) W.emoji="🎁";
  }
  if(W.paso<PASOS.length-1){ W.paso++; pintarPaso(); sonar("click"); return }
@@ -1232,7 +1337,17 @@ async function guardarWizard(){
  const ok=await hacer(async()=>{
   if(W.fotoFile){toast("Subiendo foto… 📤");row.foto_url=await api.subirFoto(W.fotoFile)}
   if(nuevo) await api.add("personas",{id:pid,orden:100+S.personas.length,foto_url:row.foto_url||"",...row});
-  else await api.upd("personas",pid,row);
+  else {
+   const viejo=S.personas.find(x=>x.id===pid)?.nombre;
+   await api.upd("personas",pid,row);
+   if(viejo && viejo!==row.nombre){ // renombrar en reservas, preguntas, juego y fotos
+    for(const d of S.deseos.filter(x=>x.reservado_por===viejo)) await api.upd("deseos",d.id,{reservado_por:row.nombre});
+    for(const q of S.preguntas.filter(x=>x.autor===viejo)) await api.upd("preguntas",q.id,{autor:row.nombre});
+    for(const j of (S.juego||[]).filter(x=>x.nombre===viejo)) await api.upd("juego",j.id,{nombre:row.nombre}).catch(()=>{});
+    for(const g of (S.galeria||[]).filter(x=>x.autor===viejo)) await api.upd("galeria",g.id,{autor:row.nombre}).catch(()=>{});
+    if(yoId===pid || yo===viejo){ yo=row.nombre; yoId=pid; localStorage.setItem("panes_yo",yo); localStorage.setItem("panes_yo_id",yoId) }
+   }
+  }
   let n=0;
   for(const o of W.ops){
    n++; const texto=o.texto.trim(), detalle=o.detalle.trim();
@@ -1245,15 +1360,16 @@ async function guardarWizard(){
  btn.disabled=false;
  if(!ok){ pintarPaso(); return }
  dWizard.close(); sonar("exito"); confeti();
- if(nuevo||!yo){ yo=W.nombre; localStorage.setItem("panes_yo",yo); render(); setTimeout(()=>logro("agente"),900) }
+ if(nuevo||!yo){ yo=W.nombre; yoId=pid; localStorage.setItem("panes_yo",yo); localStorage.setItem("panes_yo_id",yoId); render(); setTimeout(()=>logro("agente"),900) }
  if(nuevo){ trineo(); decir(`¡Bienvenido, ${W.nombre}! 🎉 Ya estás en la lista`) }
  if(W.fotoFile) setTimeout(()=>logro("paparazzi"),2700);
  if(W.ops.some(o=>o.texto.trim())) setTimeout(()=>logro("deseoso"),nuevo?4500:1500);
  setTimeout(irAMi,600);
+ if(nuevo) setTimeout(()=>mostrarGuia(false),2200);
 }
 function fotoRapida(pid){
  const inp=$("#fotoRapida"); inp.value="";
- inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast("Subiendo foto… 📤");if(await hacer(async()=>{const u=await api.subirFoto(f);await api.upd("personas",pid,{foto_url:u})},"¡Qué guapo/a! 📸"))logro("paparazzi")};
+ inp.onchange=async()=>{const f0=inp.files[0];if(!f0)return;const f=await recortar(f0);if(!f)return;toast("Subiendo foto… 📤");if(await hacer(async()=>{const u=await api.subirFoto(f);await api.upd("personas",pid,{foto_url:u})},"¡Qué guapo/a! 📸"))logro("paparazzi")};
  inp.click();
 }
 

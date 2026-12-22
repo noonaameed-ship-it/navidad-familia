@@ -845,7 +845,7 @@ function rpcLocal(fn,a){
 if(!ONLINE) window.sorteoDePrueba=()=>{ rpcLocal("hacer_sorteo",{}); MIS=null; cargar(true).then(()=>{firma="";cargar(true)}) };
 // Versión de la página: al cambiarla, todos empiezan de cero (se olvida quién eras en este celular)
 const VERSION_PAGINA="2026-12-22-sorteo";  // cambiarla = todos vuelven a entrar desde cero
-const VERSION_CODIGO="2026-12-22-al-entrar";  // cambiarla = las pantallas abiertas se actualizan solas (sin borrar a nadie)
+const VERSION_CODIGO="2026-12-22-al-entrar-2";  // cambiarla = las pantallas abiertas se actualizan solas (sin borrar a nadie)
 if(localStorage.getItem("panes_version")!==VERSION_PAGINA){
  ["panes_yo","panes_yo_id","navidad_yo","panes_guia","panes_db"].forEach(k=>localStorage.removeItem(k));
  Object.keys(localStorage).filter(k=>k.startsWith("panes_visto_")).forEach(k=>localStorage.removeItem(k));
@@ -868,10 +868,12 @@ let faltanTablas=false;
 async function cargarSorteo(){
  try{
   const e=await api.rpc("estado_sorteo"); if(e&&!e.falta_sql) ESTADO=e; else if(e&&e.falta_sql) ESTADO.falta_sql=true;
-  if(yoId && claveDe(yoId) && ESTADO.hecho && (!MIS||(!MIS.recibe&&!MIS.error)||MIS.pid!==yoId)){
-   const m=await api.rpc("mi_sorteo",{p_persona:yoId,p_clave:claveDe(yoId)});
-   if(m&&m.error){ if(m.error==="mal"||m.error==="sin_clave"){ localStorage.removeItem("panes_clave_"+yoId) } MIS=m.error==="no_participa"?{error:"no_participa",pid:yoId}:null }
-   else if(m) MIS={...m,pid:yoId};
+  if(yoId && claveDe(yoId) && ESTADO.hecho && (!MIS||!MIS.recibe||MIS.pid!==yoId) && !(MIS&&MIS.error==="no_participa"&&MIS.pid===yoId)){
+   let m; try{ m=await api.rpc("mi_sorteo",{p_persona:yoId,p_clave:claveDe(yoId)}) }catch(err){ m={error:"servidor",detalle:String(err.message||err).slice(0,160)} }
+   if(m&&m.falta_sql) m={error:"falta_sql"};
+   if(m&&m.error){ if(m.error==="mal"||m.error==="sin_clave"){ localStorage.removeItem("panes_clave_"+yoId); MIS=null } else MIS={...m,pid:yoId} }
+   else if(m&&m.recibe) MIS={...m,pid:yoId};
+   else MIS={error:"sin_resultado",detalle:JSON.stringify(m).slice(0,160),pid:yoId};
   }
  }catch(e){console.error(e)}
  renderPanel(); renderTop();
@@ -1046,6 +1048,7 @@ function renderPanel(){
  else if(!ESTADO.hecho){ const pc=Math.round(100*(ESTADO.con_clave||0)/TOTAL_FAMILIA);
   h=`<div class="as"><span class="sobre">⏳</span><h3>Falta que se registren todos</h3><p>El sorteo empieza cuando estemos los ${TOTAL_FAMILIA}. Faltan <b>${faltan}</b> por registrarse.</p><div class="barra-s"><i style="width:${Math.round(100*S.personas.length/TOTAL_FAMILIA)}%"></i></div><p class="chico">Mientras tanto, revisa que tu tarjeta tenga tus 3 opciones y tus tallas 👇</p></div>`; }
  else if(MIS&&MIS.error==="no_participa") h=`<div class="as"><span class="sobre">🙈</span><h3>No estás en este sorteo</h3><p>Te registraste después de que empezó. Avísale al organizador.</p></div>`;
+ else if(MIS&&MIS.error) h=`<div class="as"><span class="sobre">😵</span><h3>No se pudo preparar tu sorteo</h3><p>Toca para intentar de nuevo. Si sigue, mándale una captura al organizador.</p><button class="b-oro grande-btn" onclick="MIS=null;renderPanel();cargarSorteo()">🔄 Intentar de nuevo</button><p class="chico" style="margin-top:8px;word-break:break-all">Código: ${esc(MIS.error)}${MIS.detalle?" · "+esc(MIS.detalle):""}</p></div>`;
  else if(!MIS||!MIS.recibe) h=`<div class="as"><span class="sobre">🎲</span><h3>Preparando tu sorteo…</h3><p>Un momento 🙏</p></div>`;
  else {
   const p=S.personas.find(x=>x.id===MIS.recibe), visto=localStorage.getItem("panes_visto_"+yoId);

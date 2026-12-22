@@ -238,6 +238,33 @@ dialog::backdrop{background:rgba(5,20,12,.7);backdrop-filter:blur(3px)}
 .guia-emo{font-size:72px;text-align:center;display:block;animation:menear 2.4s ease-in-out infinite}
 .guia-txt{font-size:17px;text-align:center;line-height:1.45;margin:8px 0 4px}
 .ayuda-btn{display:block;margin:12px auto 0;background:#e0f2fe;color:#075985;box-shadow:0 3px 0 #bae6fd;font-size:15px;padding:10px 16px}
+#panelAS{max-width:640px;margin:12px auto}
+.as{background:linear-gradient(135deg,#fff7e0,#fff);border:3px solid var(--oro);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;overflow:hidden}
+.as h3{margin:0 0 4px;font-size:22px;font-family:"Baloo 2","Nunito",sans-serif}
+.as p{margin:4px 0 10px;font-size:15.5px}
+.as .grande-btn{font-size:18px}
+.as .sobre{font-size:70px;display:inline-block;animation:latir 1.2s infinite;cursor:pointer}
+.as-persona{display:flex;align-items:center;gap:12px;justify-content:center;margin:6px 0 10px}
+.as-persona .cara{width:76px;height:76px;border-radius:50%;border:4px solid var(--oro);background:#fff;display:grid;place-items:center;font-size:42px;overflow:hidden}
+.as-persona .cara img{width:100%;height:100%;object-fit:cover}
+.as-persona b{font-size:26px;font-family:"Baloo 2","Nunito",sans-serif}
+.as ul{list-style:none;padding:0;margin:8px 0;text-align:left}
+.as li{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid #f0e4cf;border-radius:14px;padding:10px;margin-bottom:8px;flex-wrap:wrap}
+.as li.elegido{border-color:#22c55e;background:#f0fdf4}
+.as li .txt{flex:1;min-width:0;font-size:16px}
+.as li .det{display:block;font-size:13px;color:var(--gris)}
+.as .chico{font-size:13px;color:var(--gris)}
+.as .barra-s{height:12px;background:#f0e4cf;border-radius:99px;overflow:hidden;margin:8px 0}
+.as .barra-s i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px}
+.pin{font-size:30px!important;letter-spacing:14px;text-align:center;font-weight:900}
+.revela{text-align:center;padding:30px 20px!important;background:radial-gradient(circle at 50% 30%,#fff7e0,#fde68a)}
+.rv-tit{font-size:22px;font-weight:900;font-family:"Baloo 2","Nunito",sans-serif}
+.rv-cara{width:150px;height:150px;margin:18px auto;border-radius:50%;background:#fff;border:6px solid var(--rojo);display:grid;place-items:center;font-size:84px;overflow:hidden;box-shadow:0 10px 30px #0003}
+.rv-cara img{width:100%;height:100%;object-fit:cover}
+.rv-cara.final{animation:giro .8s ease;border-color:#16a34a}
+.rv-nom{font-size:34px;font-weight:900;font-family:"Baloo 2","Nunito",sans-serif;min-height:44px}
+.rv-sub{font-size:16px;color:var(--gris);margin:4px 0 12px}
+body.grande .as h3{font-size:26px} body.grande .as p,body.grande .as li .txt{font-size:19px}
 .paso-ayuda{font-size:15px;background:#fff4d1;border-radius:12px;padding:9px 12px;line-height:1.35}
 .no-estoy{margin-top:14px;border-top:2px dashed #e7d7bf;padding-top:12px;text-align:center;font-size:14.5px;color:var(--gris)}
 .no-estoy button{display:block;width:100%;margin-top:6px;padding:13px;font-size:15.5px}
@@ -423,7 +450,7 @@ body.grande .card{animation:none}
   <div class="masc" data-masc></div>
   <div class="clas">ULTRA SECRETO</div>
   <h1>Operación<br>Panetón</h1>
-  <p>Tu misión, si decides aceptarla: <b>regalar 1 de las 3 opciones</b> de tu persona, entre <b>S/ 20 y S/ 50</b>. 🕵️🎁</p>
+  <p>Tu misión, si decides aceptarla: descubrir a tu <b>amigo secreto</b> y regalarle <b>1 de sus 3 opciones</b>, entre <b>S/ 20 y S/ 50</b>. 🕵️🎁</p>
   <button class="b-oro" id="aceptar">🎄 Acepto la misión</button>
   <div class="opc-ver">
    <div>¿Te cuesta leer en el celular?</div>
@@ -454,6 +481,7 @@ body.grande .card{animation:none}
   <div class="cuenta" id="cuenta"></div>
  </div>
 
+ <section id="panelAS"></section>
  <section class="arbol-caja mision">
   <h3>🎄 El árbol de la familia</h3>
   <div class="sub">Cada bolita es alguien. Se ilumina cuando ya tiene regalo ✨</div>
@@ -466,10 +494,10 @@ body.grande .card{animation:none}
  <section class="reglas" id="reglas">
   <h3>📜 Reglas de la misión</h3>
   <ol>
-   <li><b class="n">1</b><span>Cada uno pone <b>3 opciones</b> de regalo con su talla.</span></li>
-   <li><b class="n">2</b><span>Busca a la persona que te toca, elige <b>1 de sus 3 opciones</b> y toca <b>«🎁 Yo le regalo esto»</b>.</span></li>
-   <li><b class="n">3</b><span>Presupuesto: <span class="precio">S/ 20 a S/ 50</span>. Si quieres dar más, ya es cosa tuya 😉</span></li>
-   <li><b class="n">4</b><span>Lo que te van a regalar <b>a ti</b> es sorpresa: no lo vas a ver 🤫</span></li>
+   <li><b class="n">1</b><span>Toca tu nombre y crea tu <b>clave secreta de 4 números</b>. No se la digas a nadie 🔒</span></li>
+   <li><b class="n">2</b><span>Pon tus <b>3 opciones</b> de regalo con tus tallas.</span></li>
+   <li><b class="n">3</b><span>La página hace el <b>sorteo</b>. Solo tú ves a quién le regalas (y a nadie le toca él mismo) 🤫</span></li>
+   <li><b class="n">4</b><span>Elige <b>1 de sus 3 opciones</b>. Presupuesto: <span class="precio">S/ 20 a S/ 50</span>. Si quieres dar más, ya es cosa tuya 😉</span></li>
   </ol>
   <button class="ayuda-btn" onclick="mostrarGuia(true)">❓ ¿Cómo funciona? Ver la guía</button>
  </section>
@@ -491,7 +519,6 @@ body.grande .card{animation:none}
   <div class="filtros" id="filtros">
    <button data-f="todos" class="on">Todos</button>
    <button data-f="sin">😢 Sin regalo</button>
-   <button data-f="mios">🎅 Lo que regalo</button>
    <button data-f="preg">❓ Con preguntas</button>
   </div>
   <div class="grid" id="grid"></div>
@@ -536,9 +563,9 @@ body.grande .card{animation:none}
  <section class="panel" id="p-top">
   <div class="dos">
    <div class="caja">
-    <h2>🎅 Santas del año</h2>
-    <p class="sub">Quién está regalando más (no decimos a quién 🤫)</p>
-    <ol class="rank" id="rankSantas"></ol>
+    <h2>🎁 ¿Cómo vamos?</h2>
+    <p class="sub">Sin decir quién le regala a quién 🤫</p>
+    <div id="comoVamos"></div>
    </div>
    <div class="caja">
     <h2>🏅 Mis logros</h2>
@@ -624,6 +651,24 @@ body.grande .card{animation:none}
  <button class="leer" id="gLeer" style="display:block;margin:6px auto 0">🔈 Escuchar</button>
  <div class="wiz-pie"><button type="button" class="b-gris" id="gAtras">⬅ Atrás</button><button type="button" class="b-verde" id="gSig">Siguiente ➜</button></div>
 </div></dialog>
+<dialog id="dClave"><form class="dlg" method="dialog" onsubmit="return false">
+ <div style="text-align:center;font-size:54px" id="cEmo">🔒</div>
+ <h3 id="cTit" style="text-align:center"></h3>
+ <div class="paso-ayuda" id="cAyuda"></div>
+ <label id="cL1">Tu clave (4 números)</label>
+ <input id="cIn1" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+ <div id="cRep"><label>Escríbela otra vez</label><input id="cIn2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
+ <label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="cVer" style="width:auto"> Mostrar los números</label>
+ <div id="cMsg" style="min-height:22px;font-weight:800;color:var(--rojo);text-align:center;margin-top:8px"></div>
+ <div class="wiz-pie"><button type="button" class="b-gris" id="cNo">Cancelar</button><button type="button" class="b-verde" id="cOk">Entrar ➜</button></div>
+</form></dialog>
+<dialog id="dRevela"><div class="dlg revela">
+ <div class="rv-tit" id="rvTit">🥁 Sorteando…</div>
+ <div class="rv-cara" id="rvCara">🎁</div>
+ <div class="rv-nom" id="rvNom"></div>
+ <div class="rv-sub" id="rvSub"></div>
+ <button class="b-oro grande-btn" id="rvOk" style="display:none">🎁 Ver sus opciones</button>
+</div></dialog>
 <dialog id="zoom" onclick="zoom.close()"><img id="zoomImg" alt=""></dialog>
 <input type="file" id="fotoRapida" accept="image/*" hidden>
 <div class="toast" id="toast"></div>
@@ -675,15 +720,15 @@ const SEMILLA = {
   {id:"p3",genero:"F",nombre:"Anny",emoji:"💄",tallas:"Short S",nota:"Uno de estos tres",foto_url:"",orden:3},
   {id:"p4",genero:"M",nombre:"Tío Armando",emoji:"🧓",tallas:"Short L, Zapatilla 41",nota:"El de más experiencia 😎 Barato y de Plaza Vea, palabras textuales",foto_url:"",orden:4},
   {id:"p5",genero:"M",nombre:"Armandito",emoji:"😎",tallas:"XL, Short XL",nota:"",foto_url:"",orden:5},
-  {id:"p6",genero:"M",nombre:"Wily",emoji:"👨‍🦳",tallas:"Polera L, Short L, Sandalia 42",nota:"El que quiere L en todo. Idea extra: la camiseta de la foto 👇",foto_url:"",orden:6}
+  {id:"p6",genero:"M",nombre:"Wily",emoji:"👨‍🦳",tallas:"Polera L, Short L, Sandalia 42",nota:"El que quiere L en todo",foto_url:"",orden:6}
  ],
  deseos:[
   ["p1","Un juego de mesa familiar","El que esté en el presupuesto",""],["p1","Un libro (cualquiera de estos, no original)","Noches blancas (Dostoievski) · Cartero (Bukowski) · El hombre en busca de sentido (Frankl) · El alquimista (Coelho)",""],["p1","Polo sencillo","Talla L · negro, blanco o gris",""],
   ["p2","Chalitas (sandalias)","Talla por confirmar",""],["p2","Short negro","Talla por confirmar",""],["p2","Polera fresca","Talla por confirmar",""],
   ["p3","Brochas de maquillaje","",""],["p3","Tobillera","Dorada ✨",""],["p3","Un short","Talla S",""],
   ["p4","Polo con cuello","Color vino 🍷",""],["p4","Short negrito","Talla L",""],["p4","Zapatilla negra","Talla 41 · Plaza Vea, barata",""],
-  ["p5","Prenda talla XL","¿Polo? Por confirmar",""],["p5","Short","Talla XL",""],["p5","Perfume","",""],
-  ["p6","Polera","Talla L · color por confirmar",""],["p6","Short negro","Talla L",""],["p6","Sandalia","Talla 42",""],["p6","Camiseta negra (como la de la foto)","Talla L","camiseta.jpg"]
+  ["p5","Camiseta negra (como la de la foto)","Talla XL","camiseta.jpg"],["p5","Short","Talla XL",""],["p5","Perfume","",""],
+  ["p6","Polera","Talla L · color por confirmar",""],["p6","Short negro","Talla L",""],["p6","Sandalia","Talla 42",""]
  ].map((d,i)=>({id:"d"+(i+1),persona_id:d[0],texto:d[1],detalle:d[2],foto_url:d[3],reservado_por:"",orden:i})),
  preguntas:[
   {id:"q1",persona_id:"p2",autor:"El organizador",texto:"¿Qué tallas usas en chalitas, short y polera? 👀",respuesta:"",orden:1},
@@ -726,6 +771,12 @@ const api = {
   const r=await fetch(`${SUPABASE_URL}/rest/v1/${t}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE",headers:H()});
   if(!r.ok) throw new Error(await r.text());
  },
+ async rpc(fn,args){
+  if(!ONLINE) return rpcLocal(fn,args||{});
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:H(),body:JSON.stringify(args||{})});
+  if(!r.ok){ const e=await r.text(); if(/Could not find the function|PGRST202/.test(e)) return {falta_sql:true}; throw new Error(e) }
+  return r.json();
+ },
  async subirFoto(file){
   if(!ONLINE){ const small=await achicar(file,420); return await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(small)}) }
   const blob=await achicar(file,900);
@@ -744,6 +795,21 @@ function achicar(file,max){
 }
 
 let S={personas:[],deseos:[],preguntas:[],galeria:[],juego:[],frases:[]};
+let ESTADO={hecho:false,participantes:0,con_clave:0,eligieron:0}, MIS=null, panelAbierto=false;
+const claveDe=pid=>localStorage.getItem("panes_clave_"+pid)||"";
+// Modo prueba (sin Supabase): imita las funciones del sorteo en este navegador
+function rpcLocal(fn,a){
+ const k="panes_rpc", st=JSON.parse(localStorage.getItem(k)||'{"claves":{},"sorteo":{}}'), db=local.get(), guarda=()=>localStorage.setItem(k,JSON.stringify(st));
+ const verif=(p,c)=>{ const x=st.claves[p]; if(!x) return "sin_clave"; if(x.intentos>=8) return "bloqueada"; if(x.pin===c){x.intentos=0;guarda();return "ok"} x.intentos++; guarda(); return "mal" };
+ if(fn==="crear_clave"){ if(!/^[0-9]{4}$/.test(a.p_clave||"")) return "formato"; if(st.claves[a.p_persona]) return "ya_tiene"; st.claves[a.p_persona]={pin:a.p_clave,intentos:0}; guarda(); const p=db.personas.find(x=>x.id===a.p_persona); if(p){p.con_clave=true; local.put(db)} return "ok" }
+ if(fn==="verificar_clave") return verif(a.p_persona,a.p_clave);
+ if(fn==="mi_sorteo"){ const v=verif(a.p_persona,a.p_clave); if(v!=="ok") return {error:v}; const x=st.sorteo[a.p_persona]; return x?{hecho:true,recibe:x.recibe,deseo:x.deseo}:{hecho:Object.keys(st.sorteo).length>0,recibe:null,deseo:null} }
+ if(fn==="elegir_regalo"){ const v=verif(a.p_persona,a.p_clave); if(v!=="ok") return {error:v}; const x=st.sorteo[a.p_persona]; if(!x) return {error:"sin_sorteo"}; if(a.p_deseo && !db.deseos.some(d=>d.id===a.p_deseo&&d.persona_id===x.recibe)) return {error:"no_es_tu_persona"}; db.deseos.forEach(d=>{ if(d.persona_id===x.recibe) d.reservado_por="" }); if(a.p_deseo) db.deseos.find(d=>d.id===a.p_deseo).reservado_por="🎁"; x.deseo=a.p_deseo; guarda(); local.put(db); return {ok:true,deseo:a.p_deseo} }
+ if(fn==="estado_sorteo") return {hecho:Object.keys(st.sorteo).length>0,participantes:db.personas.length,con_clave:Object.keys(st.claves).length,eligieron:Object.values(st.sorteo).filter(x=>x.deseo).length};
+ if(fn==="hacer_sorteo"){ const ids=db.personas.map(p=>p.id).sort(()=>Math.random()-.5); st.sorteo={}; ids.forEach((id,i)=>st.sorteo[id]={recibe:ids[(i+1)%ids.length],deseo:null}); db.deseos.forEach(d=>d.reservado_por=""); guarda(); local.put(db); return "ok" }
+ return null;
+}
+if(!ONLINE) window.sorteoDePrueba=()=>{ rpcLocal("hacer_sorteo",{}); MIS=null; cargar(true).then(()=>{firma="";cargar(true)}) };
 let yo=localStorage.getItem("panes_yo")||localStorage.getItem("navidad_yo")||"";
 let yoId=localStorage.getItem("panes_yo_id")||"";
 // La página recuerda a cada uno por su ficha (id), así cambiar el nombre no "olvida" a la persona
@@ -757,7 +823,19 @@ let firma="", filtro="todos", tab="lista";
 const OPCIONALES=["juego","frases"]; // si aún no corriste el SQL nuevo, la página igual funciona
 let faltanTablas=false;
 
+async function cargarSorteo(){
+ try{
+  const e=await api.rpc("estado_sorteo"); if(e&&!e.falta_sql) ESTADO=e; else if(e&&e.falta_sql) ESTADO.falta_sql=true;
+  if(yoId && claveDe(yoId) && ESTADO.hecho && (!MIS||!MIS.hecho||MIS.pid!==yoId)){
+   const m=await api.rpc("mi_sorteo",{p_persona:yoId,p_clave:claveDe(yoId)});
+   if(m&&m.error){ if(m.error==="mal"||m.error==="sin_clave"){ localStorage.removeItem("panes_clave_"+yoId) } MIS=null }
+   else if(m) MIS={...m,pid:yoId};
+  }
+ }catch(e){console.error(e)}
+ renderPanel(); renderTop();
+}
 async function cargar(silencioso){
+ cargarSorteo();
  try{
   const tablas=["personas","deseos","preguntas","galeria","juego","frases"];
   const res=await Promise.all(tablas.map(t=>api.all(t).catch(e=>{ if(OPCIONALES.includes(t)){faltanTablas=true;return t==="frases"?SEMILLA.frases:[]} throw e })));
@@ -914,6 +992,93 @@ function esMujer(p){
  return ["elvira","anny","esther","rosa","maría","maria","ana"].some(x=>n.includes(x));
 }
 
+/* ---------- Mi amigo secreto ---------- */
+function caraHTML(p){ return urlOk(p.foto_url)?`<img src="${esc(p.foto_url)}" alt="">`:esc(p.emoji||"🎁") }
+function renderPanel(){
+ const box=$("#panelAS"); if(!box) return;
+ const yoP=S.personas.find(p=>p.id===yoId), faltan=Math.max(0,TOTAL_FAMILIA-S.personas.length);
+ let h="";
+ if(ESTADO.falta_sql) h=`<div class="as"><h3>🎲 Sorteo</h3><p>El organizador todavía no activó el sorteo en la base de datos.</p></div>`;
+ else if(!yoP) h=`<div class="as"><span class="sobre" onclick="abrirRegistro()">💌</span><h3>¿A quién le regalas?</h3><p>Primero dinos quién eres. Toca tu nombre y escribe tu clave.</p><button class="b-oro grande-btn" onclick="abrirRegistro()">👋 Entrar con mi nombre</button></div>`;
+ else if(!claveDe(yoId)) h=`<div class="as"><span class="sobre">🔒</span><h3>${esc(yoP.nombre)}, ${yoP.con_clave?"escribe tu clave":"crea tu clave secreta"}</h3><p>${yoP.con_clave?"Para ver a quién le regalas necesitas tu clave de 4 números.":"Son 4 números que solo tú sabes. Con ella verás a quién le regalas."}</p><button class="b-oro grande-btn" onclick="pedirClave('${yoId}')">🔒 ${yoP.con_clave?"Escribir mi clave":"Crear mi clave"}</button></div>`;
+ else if(!ESTADO.hecho){ const pc=Math.round(100*(ESTADO.con_clave||0)/TOTAL_FAMILIA);
+  h=`<div class="as"><span class="sobre">⏳</span><h3>El sorteo todavía no se hace</h3><p>Se hará cuando estemos todos. Ya entraron con su clave <b>${ESTADO.con_clave||0} de ${TOTAL_FAMILIA}</b>${faltan?` y faltan <b>${faltan}</b> por registrarse`:""}.</p><div class="barra-s"><i style="width:${pc}%"></i></div><p class="chico">Mientras tanto, revisa que tu tarjeta tenga tus 3 opciones y tus tallas 👇</p></div>`; }
+ else if(!MIS||!MIS.recibe) h=`<div class="as"><span class="sobre">💌</span><h3>¡Ya se hizo el sorteo!</h3><p>Cargando tu resultado…</p></div>`;
+ else {
+  const p=S.personas.find(x=>x.id===MIS.recibe), visto=localStorage.getItem("panes_visto_"+yoId);
+  if(!p) h=`<div class="as"><h3>💌 Tu amigo secreto</h3><p>Cargando…</p></div>`;
+  else if(!visto) h=`<div class="as"><span class="sobre" onclick="revelar()">💌</span><h3>¡Ya se hizo el sorteo!</h3><p>Asegúrate de que nadie esté mirando tu pantalla 👀</p><button class="b-rojo grande-btn" onclick="revelar()">🎁 Descubrir a quién le regalo</button></div>`;
+  else if(!panelAbierto) h=`<div class="as"><h3>🎁 Tu amigo secreto</h3><p class="chico">Está oculto por si alguien mira tu pantalla 🤫</p><button class="b-oro grande-btn" onclick="panelAbierto=true;renderPanel()">👀 Ver a quién le regalo</button>${MIS.deseo?`<p class="chico" style="margin-top:8px">✅ Ya elegiste su regalo</p>`:`<p class="chico" style="margin-top:8px;color:var(--rojo);font-weight:800">⚠️ Todavía no eliges su regalo</p>`}</div>`;
+  else {
+   const ds=S.deseos.filter(d=>d.persona_id===p.id), tallas=(p.tallas||"").split(",").map(t=>t.trim()).filter(Boolean);
+   h=`<div class="as"><h3>🎁 Le regalas a:</h3>
+    <div class="as-persona"><div class="cara">${caraHTML(p)}</div><b>${esc(p.nombre)}</b></div>
+    ${tallas.length?`<div class="tallas" style="justify-content:center">${tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join("")}</div>`:`<p class="chico">Todavía no puso sus tallas</p>`}
+    ${p.nota?`<p class="chico"><i>${esc(p.nota)}</i></p>`:""}
+    <p><b>${MIS.deseo?"✅ Elegiste:":"👇 Elige 1 de sus opciones"}</b> <span class="chico">(S/ 20 a S/ 50)</span></p>
+    <ul>${ds.length?ds.map((d,k)=>`<li class="${MIS.deseo===d.id?"elegido":""}"><span class="op">${k+1}</span><div class="txt">${esc(d.texto)}${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}</div>${MIS.deseo===d.id?`<b style="color:#16a34a">✅ Elegido</b>`:`<button class="mini b-rojo" onclick="elegir('${d.id}')">🎁 Elijo este</button>`}${!urlOk(d.foto_url)?tarjetaIA(d):`<img class="ref" src="${esc(d.foto_url)}" data-zoom alt="">`}</li>`).join(""):`<li><div class="txt">Todavía no puso sus opciones. Vuelve más tarde 🙏</div></li>`}</ul>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${MIS.deseo?`<button class="mini b-gris" onclick="elegir(null)">↩️ Cambiar de opción</button>`:""}<button class="mini b-gris" onclick="leer('${p.id}')">🔈 Escuchar</button><button class="mini b-gris" onclick="panelAbierto=false;renderPanel()">🙈 Ocultar</button></div></div>`;
+  }
+ }
+ box.innerHTML=h;
+}
+async function revelar(){
+ const p=S.personas.find(x=>x.id===MIS.recibe); if(!p) return;
+ const otros=S.personas.filter(x=>x.id!==yoId);
+ $("#rvTit").textContent="🥁 Sorteando…"; $("#rvNom").textContent=""; $("#rvSub").textContent=""; $("#rvOk").style.display="none";
+ const cara=$("#rvCara"); cara.classList.remove("final"); dRevela.showModal();
+ let n=0; const total=22;
+ await new Promise(ok=>{ const paso=()=>{ const x=n<total-1?otros[Math.floor(Math.random()*otros.length)]:p; cara.innerHTML=caraHTML(x); $("#rvNom").textContent=n<total-1?"?":""; tono(500+Math.random()*400,.04,0,"square",.03); if(++n<total) setTimeout(paso,50+n*n*0.9); else ok() }; paso() });
+ cara.classList.add("final"); $("#rvTit").textContent="🎉 ¡Te tocó!"; $("#rvNom").textContent=p.nombre; $("#rvSub").textContent="Es secreto: no se lo digas a nadie 🤫"; $("#rvOk").style.display="";
+ confeti(60); sonar("exito"); if(navigator.vibrate) navigator.vibrate([60,40,120]);
+ localStorage.setItem("panes_visto_"+yoId,"1"); panelAbierto=true;
+ $("#rvOk").onclick=()=>{ dRevela.close(); renderPanel(); $("#panelAS").scrollIntoView({behavior:"smooth",block:"start"}); setTimeout(()=>logro("descubridor"),600) };
+}
+async function elegir(did){
+ const p=S.personas.find(x=>x.id===MIS.recibe), d=did&&S.deseos.find(x=>x.id===did);
+ if(did && !confirm(`¿Le vas a regalar a ${p.nombre}:\n\n“${d.texto}”?\n\nPresupuesto: S/ 20 a S/ 50`)) return;
+ if(!did && !confirm("¿Quieres cambiar de opción?")) return;
+ try{
+  const r=await api.rpc("elegir_regalo",{p_persona:yoId,p_clave:claveDe(yoId),p_deseo:did});
+  if(r&&r.error){ toast(r.error==="mal"||r.error==="bloqueada"?"🔒 Tu clave no funcionó. Vuelve a escribirla":"😵 No se pudo guardar"); if(r.error==="mal"){localStorage.removeItem("panes_clave_"+yoId);renderPanel()} return }
+  MIS.deseo=did; await cargar(true); ESTADO.eligieron=(ESTADO.eligieron||0)+(did?1:0); renderPanel();
+  if(did){ sonar("exito"); confeti(); trineo(); toast(`🎉 ¡Listo! Le regalas “${d.texto}”`); decir(`¡Misión cumplida! 🫡`); logro("santa") } else toast("Elige otra opción 👇");
+ }catch(e){ console.error(e); toast("😵 No se pudo guardar. Revisa tu internet") }
+}
+
+/* ---------- Clave secreta ---------- */
+let claveCb=null;
+function pedirClave(pid,despues){
+ const p=S.personas.find(x=>x.id===pid); if(!p) return;
+ const crear=!p.con_clave; claveCb=despues||null;
+ $("#cEmo").textContent=crear?"🔑":"🔒";
+ $("#cTit").textContent=crear?`${p.nombre}, crea tu clave`:`Hola ${p.nombre}, escribe tu clave`;
+ $("#cAyuda").innerHTML=crear?"Elige <b>4 números</b> fáciles de recordar para ti (no tu fecha de cumpleaños). <b>Anótala</b> y no se la digas a nadie: con ella verás a quién le regalas.":"Son los 4 números que creaste la primera vez.<br>Si no la recuerdas, pídele al organizador que la reinicie.";
+ $("#cRep").style.display=crear?"":"none"; $("#cL1").textContent=crear?"Tu clave nueva (4 números)":"Tu clave (4 números)";
+ $("#cIn1").value=""; $("#cIn2").value=""; $("#cMsg").textContent=""; $("#cVer").checked=false; $("#cIn1").type=$("#cIn2").type="password";
+ $("#cOk").textContent=crear?"✅ Crear clave":"Entrar ➜";
+ $("#cOk").onclick=async()=>{
+  const c1=$("#cIn1").value.trim(), c2=$("#cIn2").value.trim(), msg=$("#cMsg");
+  if(!/^[0-9]{4}$/.test(c1)){ msg.textContent="✍️ Tienen que ser 4 números"; sonar("error"); return }
+  if(crear && c1!==c2){ msg.textContent="❌ Las dos claves no son iguales. Escríbelas otra vez"; sonar("error"); return }
+  $("#cOk").disabled=true;
+  try{
+   const r=await api.rpc(crear?"crear_clave":"verificar_clave",{p_persona:pid,p_clave:c1});
+   if(r&&r.falta_sql){ msg.textContent="El organizador aún no activa las claves. Entrando sin clave…"; setTimeout(()=>{dClave.close();ponerYo(p.nombre);claveCb&&claveCb()},1200); return }
+   if(r==="ok"){ localStorage.setItem("panes_clave_"+pid,c1); dClave.close(); MIS=null; ponerYo(p.nombre); await cargar(true); cargarSorteo(); claveCb&&claveCb(); return }
+   if(r==="ya_tiene"){ msg.textContent="Esa persona ya tiene clave. Escríbela:"; p.con_clave=true; pedirClave(pid,despues); return }
+   if(r==="mal"){ msg.textContent="❌ Clave incorrecta. Inténtalo otra vez"; sonar("error"); $("#cIn1").value=""; return }
+   if(r==="bloqueada"){ msg.textContent="🔒 Se bloqueó por muchos intentos. Pídele al organizador que la reinicie"; sonar("error"); return }
+   msg.textContent="😵 Algo salió mal. Inténtalo otra vez";
+  }catch(e){ console.error(e); msg.textContent="😵 Sin conexión. Inténtalo otra vez" }
+  finally{ $("#cOk").disabled=false }
+ };
+ $("#cNo").onclick=()=>dClave.close();
+ dClave.showModal(); setTimeout(()=>$("#cIn1").focus(),250);
+}
+$("#cVer").onchange=e=>{ $("#cIn1").type=$("#cIn2").type=e.target.checked?"tel":"password" };
+["#cIn1","#cIn2"].forEach(q=>$(q).addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#cOk").click() } }));
+
 /* ---------- Árbol de la familia ---------- */
 const POS_BOLAS=[[150,104],[126,124],[174,124],[150,150],[112,172],[188,172],[90,198],[210,198],[150,212],[78,246],[116,258],[150,264],[184,258],[222,246]];
 const COLORES=["#e11d48","#f59e0b","#2563eb","#db2777","#16a34a","#7c3aed","#ea580c","#0891b2","#dc2626","#ca8a04","#9333ea","#059669","#e11d48","#2563eb"];
@@ -954,7 +1119,7 @@ function render(){
  const pct=S.personas.length?Math.round(conRegalo/S.personas.length*100):0;
  renderArbol(conRegalo);
  $("#stats").innerHTML=`<span>${ONLINE?"🟢 En vivo":"🟡 Modo prueba"}</span><span>👥 ${S.personas.length}/${TOTAL_FAMILIA} agentes</span><span>✅ ${conRegalo} con regalo</span><span>🎁 ${S.deseos.length} deseos</span><span>❓ ${S.preguntas.filter(q=>!q.respuesta).length} preguntas</span>`;
- renderLista(); renderAviso(); renderGaleria(); renderTop(); renderRankJuego();
+ renderLista(); renderAviso(); renderPanel(); renderGaleria(); renderTop(); renderRankJuego();
  const sinMi = yo && !S.deseos.some(d=>d.reservado_por===yo);
  $$('[data-tab="lista"]').forEach(b=>{b.querySelector(".punto")?.remove(); if(sinMi) b.insertAdjacentHTML("beforeend",'<i class="punto"></i>')});
 }
@@ -968,7 +1133,6 @@ function renderLista(){
   const texto=(p.nombre+" "+p.tallas+" "+p.nota+" "+ds.map(d=>d.texto+" "+d.detalle).join(" ")).toLowerCase();
   if(f && !texto.includes(f)) continue;
   if(filtro==="sin" && reservado) continue;
-  if(filtro==="mios" && !ds.some(d=>d.reservado_por===yo)) continue;
   if(filtro==="preg" && !qs.some(q=>!q.respuesta)) continue;
   const tallas=(p.tallas||"").split(",").map(t=>t.trim()).filter(Boolean);
   const mioAqui=reservado && reservado.reservado_por===yo;
@@ -976,8 +1140,7 @@ function renderLista(){
   const sello = esEl?`<div class="sello" style="color:#6d28d9;border-color:#6d28d9">🤫 Sorpresa</div>`:`<div class="sello ${reservado?"si":"no"}">${reservado?"Misión cumplida":"Sin regalo"}</div>`;
   let cabecera="";
   if(esEl) cabecera=`<div class="sorpresa">🤫 Esta es tu tarjeta. Lo que te van a regalar es sorpresa.</div>`;
-  else if(mioAqui) cabecera=`<div class="ok-regalo">🎅 Tú le regalas: <b>${esc(reservado.texto)}</b></div>`;
-  else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene quién le regale</div>`;
+  else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene su regalo elegido</div>`;
   c.innerHTML=`
    <div class="lazo">${lazoSVG(esMujer(p))}</div>
    <div class="exp"><span>EXPEDIENTE #${String(S.personas.indexOf(p)+1).padStart(3,"0")}</span></div>
@@ -993,7 +1156,7 @@ function renderLista(){
    <div class="tallas">${tallas.length?tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join(""):`<span class="chip falta">📏 ¡Faltan tallas!</span>`}</div>
    ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:""}
    ${cabecera}
-   ${ds.length?`<div class="elige"><span>${esEl?"Tus opciones:":reservado?"Opciones:":"👇 Elige 1 de estas opciones"}</span><button class="leer" onclick="leer('${p.id}')">🔈 Escuchar</button></div>`:""}
+   ${ds.length?`<div class="elige"><span>${esEl?"Tus opciones:":"Sus opciones:"}</span><button class="leer" onclick="leer('${p.id}')">🔈 Escuchar</button></div>`:""}
    <ul class="deseos">${ds.length?ds.map((d,k)=>itemDeseo(d,p,k,reservado,esEl)).join(""):`<div class="vacio">Todavía no pone sus opciones 🙄</div>`}</ul>
    ${qs.length?`<div class="pregs">${qs.map(q=>`<div class="preg"><b>${esc(q.autor)}:</b> ${esc(q.texto)}${q.respuesta?`<span class="r">↳ ${esc(q.respuesta)}</span>`:` <button class="mini b-gris" onclick="responder('${q.id}')">Responder</button>`}</div>`).join("")}</div>`:""}
    <div class="acciones">
@@ -1009,34 +1172,27 @@ function renderLista(){
   v.innerHTML=`<div class="fantasmas">${Array.from({length:faltan},(_,k)=>`<span style="animation-delay:${k*-.3}s">👻</span>`).join("")}</div><b style="font-size:19px">¡Faltan ${faltan} agentes!</b><div style="font-size:14.5px;opacity:.95;margin:4px 0 12px">¿No sales en la lista? Te ayudo paso a paso</div><span class="b-oro" style="padding:12px 20px;border-radius:99px;font-weight:800;font-size:16px">🙋 Registrarme</span>`;
   v.onclick=()=>abrirWizard(); g.appendChild(v);
  }
- if(!g.children.length) g.innerHTML=`<div class="vacio" style="background:var(--papel);grid-column:1/-1">${filtro==="mios"?"Aún no eliges ningún regalo 🎅":"Nada por aquí 🤷"}</div>`;
+ if(!g.children.length) g.innerHTML=`<div class="vacio" style="background:var(--papel);grid-column:1/-1">Nada por aquí 🤷</div>`;
 }
 function itemDeseo(d,p,k,reservado,esEl){
  const tieneFoto=urlOk(d.foto_url);
  const det=d.detalle?`<span class="det">${esc(d.detalle)}</span>`:"";
  const img=tieneFoto?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:"";
- if(esEl){ // el festejado no ve reservas
+ if(esEl){ // el festejado no ve si ya le eligieron algo
   return `<li class="deseo"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${img}</div><div class="col"><button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button></div></li>`;
  }
- const esta=d.reservado_por, mio=esta && d.reservado_por===yo;
- const bloq=reservado && !esta;
- let boton="";
- if(mio) boton=`<button class="mini b-gris" onclick="soltar('${d.id}')">Cambiar</button>`;
- else if(!reservado) boton=`<button class="mini b-rojo" onclick="reservar('${d.id}',this)">🎁 Yo le regalo esto</button>`;
- const estado=esta?(mio?`<span class="estado">🎅 Lo regalas tú</span>`:`<span class="estado">🤫 Ya lo eligió alguien</span>`):"";
- return `<li class="deseo ${esta?"reservado":""} ${bloq?"bloq":""}"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${estado}${img}</div><div class="col">${boton}</div>${!tieneFoto&&!reservado?tarjetaIA(d):""}</li>`;
+ const esta=!!d.reservado_por;
+ return `<li class="deseo ${esta?"reservado":""} ${reservado&&!esta?"bloq":""}"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${esta?`<span class="estado">✅ Elegido por su amigo secreto</span>`:""}${img}</div>${!tieneFoto&&!reservado?tarjetaIA(d):""}</li>`;
 }
 function renderAviso(){
  const yoP=S.personas.find(p=>p.nombre===yo), box=$("#avisoYo");
- if(!yoP){ box.innerHTML=yo?"":`<div class="aviso-yo"><span class="e">🕵️</span><div><b>¿Quién eres?</b><br>Toca aquí para entrar o registrarte.</div><button class="b-oro" onclick="abrirRegistro()">Entrar</button></div>`; return }
+ if(!yoP){ box.innerHTML=""; return }
  const n=S.deseos.filter(d=>d.persona_id===yoP.id).length, falt=[];
  if(n<3) falt.push(`${3-n} opci${3-n===1?"ón":"ones"} de regalo`);
  if(!yoP.tallas) falt.push("tus tallas");
  if(!urlOk(yoP.foto_url)) falt.push("tu foto (opcional)");
- const doy=S.deseos.find(d=>d.reservado_por===yo);
- if(falt.length && (n<3||!yoP.tallas)) box.innerHTML=`<div class="aviso-yo"><span class="e">📝</span><div><b>${esc(yo)}, te falta:</b><br>${falt.map(esc).join(", ")}</div><button class="b-oro" onclick="abrirWizard('${yoP.id}')">Completar</button></div>`;
- else if(!doy) box.innerHTML=`<div class="aviso-yo"><span class="e">🎁</span><div><b>¡Tu perfil está completo!</b><br>Ahora busca a quien te toca y elige su regalo.</div></div>`;
- else box.innerHTML=`<div class="aviso-yo" style="border-color:#86efac;background:#f0fdf4"><span class="e">✅</span><div><b>¡Misión cumplida, ${esc(yo)}!</b><br>Vas a regalar: ${esc(doy.texto)}</div></div>`;
+ if(falt.length && (n<3||!yoP.tallas)) box.innerHTML=`<div class="aviso-yo"><span class="e">📝</span><div><b>${esc(yo)}, a tu tarjeta le falta:</b><br>${falt.map(esc).join(", ")}</div><button class="b-oro" onclick="abrirWizard('${yoP.id}')">Completar</button></div>`;
+ else box.innerHTML="";
 }
 function leer(pid){
  const p=S.personas.find(x=>x.id===pid), ds=S.deseos.filter(d=>d.persona_id===pid);
@@ -1098,9 +1254,8 @@ async function borrarGaleria(id){ if(confirm("¿Borrar esta foto?")) await hacer
 
 /* ---------- Top: Santas, logros, frases ---------- */
 function renderTop(){
- const cuenta={}; S.deseos.forEach(d=>{if(d.reservado_por)cuenta[d.reservado_por]=(cuenta[d.reservado_por]||0)+1});
- const lista=Object.entries(cuenta).sort((a,b)=>b[1]-a[1]).slice(0,10);
- $("#rankSantas").innerHTML=lista.length?lista.map(([n,c],i)=>`<li style="--i:${i}"><span class="pos">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span class="n">${esc(n)}</span><span class="v">${c} 🎁</span></li>`).join(""):`<div class="vacio">Nadie ha reservado todavía. ¡Sé el primer Santa! 🎅</div>`;
+ const E=ESTADO, filas=[["👥","Registrados",`${S.personas.length} de ${TOTAL_FAMILIA}`],["🔒","Con clave",`${E.con_clave||0} de ${S.personas.length}`],["🎲","Sorteo",E.hecho?"✅ Hecho":"⏳ Pendiente"],["🎁","Ya eligieron su regalo",`${E.eligieron||0} de ${S.personas.length}`]];
+ $("#comoVamos").innerHTML=`<ol class="rank">${filas.map(([e,t,v],i)=>`<li style="--i:${i}"><span class="pos">${e}</span><span class="n">${t}</span><span class="v">${v}</span></li>`).join("")}</ol>`;
  const mios=JSON.parse(localStorage.getItem("panes_logros")||"[]");
  $("#logros").innerHTML=Object.entries(LOGROS).map(([k,l])=>`<div class="logro ${mios.includes(k)?"":"bloq"}"><b>${l[0]}</b>${esc(l[1])}<small>${esc(l[2])}</small></div>`).join("");
  $("#logrosSub").textContent=`${mios.length} de ${Object.keys(LOGROS).length} desbloqueados${yo?"":" · identifícate primero"}`;
@@ -1126,8 +1281,8 @@ async function agregarFrase(e){
 /* ---------- Logros ---------- */
 const LOGROS={
  agente:["🕵️","Agente activo","Te identificaste"],
- santa:["🎅","Santa novato","Primer regalo reservado"],
- santapro:["🦌","Santa pro","3 regalos reservados"],
+ santa:["🎅","Santa oficial","Elegiste el regalo de tu amigo secreto"],
+ descubridor:["💌","Descubridor","Descubriste a tu amigo secreto"],
  paparazzi:["📸","Paparazzi","Subiste una foto"],
  pregunton:["🤔","Preguntón","Hiciste una pregunta"],
  deseoso:["🌟","Deseoso","Agregaste un deseo"],
@@ -1196,11 +1351,11 @@ function recortar(file){
 
 /* ---------- Guía para usar la página sola ---------- */
 const GUIA=[
- ["🎄","¡Bienvenido!","Esta página es para el <b>intercambio de regalos</b> de la familia. Te explico cómo usarla en 3 pasos muy fáciles."],
- ["📝","Paso 1: tu tarjeta","Revisa que tu tarjeta tenga <b>tus 3 opciones</b> de regalo y <b>tus tallas</b>. Si te falta algo, arriba sale un botón amarillo que dice <b>«Completar»</b>."],
- ["🔍","Paso 2: busca a tu persona","Busca a la persona que te tocó: <b>escribe su nombre</b> en el buscador o <b>toca su bolita</b> en el árbol."],
- ["🎁","Paso 3: elige su regalo","Elige <b>1 de sus 3 opciones</b> y toca el botón rojo <b>«Yo le regalo esto»</b>.<br>Presupuesto: <b>S/ 20 a S/ 50</b>. ¡Y listo!"],
- ["🤫","Todo es secreto","Nadie ve quién regala qué. Lo que te van a regalar <b>a ti</b> es sorpresa.<br>Si te pierdes, toca <b>«¿Cómo funciona?»</b> en las reglas."]
+ ["🎄","¡Bienvenido!","Esta página es para el <b>amigo secreto</b> de la familia. Te explico cómo usarla en 3 pasos muy fáciles."],
+ ["🔒","Paso 1: tu clave","Toca tu nombre y crea una <b>clave de 4 números</b>. Anótala y <b>no se la digas a nadie</b>: con ella ves a quién le regalas."],
+ ["📝","Paso 2: tu tarjeta","Revisa que tu tarjeta tenga <b>tus 3 opciones</b> y <b>tus tallas</b>. Si te falta algo, toca el botón amarillo <b>«Completar»</b>."],
+ ["💌","Paso 3: tu amigo secreto","Cuando se haga el sorteo, arriba aparece <b>«Descubrir a quién le regalo»</b>. Lo tocas, ves a tu persona y eliges <b>1 de sus 3 opciones</b> (S/ 20 a S/ 50)."],
+ ["🤫","Todo es secreto","Nadie más ve a quién le regalas, y a nadie le toca él mismo. Lo que te regalan <b>a ti</b> es sorpresa.<br>Si te pierdes, toca <b>«¿Cómo funciona?»</b>."]
 ];
 let gPaso=0;
 function mostrarGuia(forzar){
@@ -1222,8 +1377,8 @@ $("#gLeer").onclick=()=>{ if(!("speechSynthesis" in window)) return; const d=doc
 /* ---------- Identidad ---------- */
 function abrirRegistro(){
  const l=$("#listaNombres"); l.innerHTML="";
- S.personas.forEach(p=>{const b=document.createElement("button");b.textContent=(p.emoji||"🎁")+" "+p.nombre;b.onclick=()=>{ponerYo(p.nombre);dRegistro.close()};l.appendChild(b)});
- if(yo){const b=document.createElement("button");b.textContent="🚪 Salir";b.style.gridColumn="1/-1";b.onclick=()=>{yo="";yoId="";localStorage.removeItem("panes_yo");localStorage.removeItem("panes_yo_id");localStorage.removeItem("navidad_yo");render();dRegistro.close();toast("Listo, ya no estás identificado 👋")};l.appendChild(b)}
+ S.personas.forEach(p=>{const b=document.createElement("button");b.textContent=(p.emoji||"🎁")+" "+p.nombre;b.onclick=()=>{dRegistro.close(); if(claveDe(p.id)) ponerYo(p.nombre); else pedirClave(p.id)};l.appendChild(b)});
+ if(yo){const b=document.createElement("button");b.textContent="🚪 Salir";b.style.gridColumn="1/-1";b.onclick=()=>{MIS=null;panelAbierto=false;yo="";yoId="";localStorage.removeItem("panes_yo");localStorage.removeItem("panes_yo_id");localStorage.removeItem("navidad_yo");render();dRegistro.close();toast("Listo, ya no estás identificado 👋")};l.appendChild(b)}
  dRegistro.showModal();
 }
 function ponerYo(n){ yo=n; const p=S.personas.find(x=>x.nombre===n); yoId=p?.id||""; localStorage.setItem("panes_yo",yo); localStorage.setItem("panes_yo_id",yoId); render(); toast(`Bienvenido, agente ${yo} 🕵️`); sonar("jingle"); confeti(14); setTimeout(()=>logro("agente"),900); setTimeout(()=>mostrarGuia(false),1600) }
@@ -1320,7 +1475,7 @@ function sugerirExistente(nombre){
  const box=$("#wSugiere"); if(!box) return; if(W.pid){box.innerHTML="";return}
  const ps=parecidos(nombre).slice(0,2);
  box.innerHTML=ps.map(p=>`<div class="sugerencia">👀 <b>${esc(p.emoji||"")} ${esc(p.nombre)}</b> ya está en la lista. ¿Eres tú?<button type="button" class="b-verde" data-pid="${p.id}">Sí, soy ${esc(p.nombre)} 👉 entrar</button></div>`).join("");
- box.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const p=S.personas.find(x=>x.id===b.dataset.pid); dWizard.close(); ponerYo(p.nombre); setTimeout(irAMi,500); setTimeout(()=>mostrarGuia(false),1400) });
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const p=S.personas.find(x=>x.id===b.dataset.pid); dWizard.close(); pedirClave(p.id,()=>{ setTimeout(irAMi,500) }) });
 }
 $("#wAtras").onclick=()=>{ if(W.paso===0){dWizard.close();return} W.paso--; pintarPaso() };
 $("#wSig").onclick=async()=>{
@@ -1369,7 +1524,7 @@ async function guardarWizard(){
  if(W.fotoFile) setTimeout(()=>logro("paparazzi"),2700);
  if(W.ops.some(o=>o.texto.trim())) setTimeout(()=>logro("deseoso"),nuevo?4500:1500);
  setTimeout(irAMi,600);
- if(nuevo) setTimeout(()=>mostrarGuia(false),2200);
+ if(nuevo) setTimeout(()=>pedirClave(pid,()=>setTimeout(()=>mostrarGuia(false),800)),1600);
 }
 function menuFoto(p){
  if(!urlOk(p.foto_url)) return fotoRapida(p.id);
@@ -1390,21 +1545,6 @@ async function guardarDeseo(e){
  const file=$("#dFoto").files[0];
  if(await hacer(async()=>{if(file){toast("Subiendo foto… 📤");row.foto_url=await api.subirFoto(file)}await api.add("deseos",row)},"Deseo agregado 🌟")){sonar("exito");logro("deseoso")}
 }
-async function reservar(id,btn){
- if(!necesitoNombre()) return;
- await cargar(true);
- const d=S.deseos.find(x=>x.id===id), p=S.personas.find(x=>x.id===d.persona_id);
- if(d.reservado_por || S.deseos.some(x=>x.persona_id===p.id&&x.reservado_por)){sonar("error");render();return toast(`¡Uy! ${p.nombre} ya tiene quién le regale 😅`)}
- if(!confirm(`¿Vas a regalarle a ${p.nombre}:\n\n“${d.texto}”?\n\nPresupuesto: S/ 20 a S/ 50`)) return;
- const primero=true;
- if(await hacer(()=>api.upd("deseos",id,{reservado_por:yo}),`🎉 Misión aceptada: “${d.texto}” para ${p.nombre}`)){
-  sonar("exito"); confeti();
-  const c=document.querySelector(`.card[data-id="${p.id}"]`); if(c){c.classList.add("sacude");setTimeout(()=>c.classList.remove("sacude"),600)}
-  if(primero){trineo();decir(`¡${p.nombre} ya tiene regalo! Misión cumplida 🫡`)}
-  const n=S.deseos.filter(x=>x.reservado_por===yo).length; logro("santa"); if(n>=3) setTimeout(()=>logro("santapro"),2600);
- }
-}
-async function soltar(id){ if(confirm("¿Quieres cambiar de opción? Se libera esta y podrás elegir otra.")) await hacer(()=>api.upd("deseos",id,{reservado_por:""}),"Liberado 🕊️") }
 async function borrarDeseo(id){ if(confirm("¿Borrar este deseo?")) await hacer(()=>api.del("deseos",id),"Borrado 🗑️") }
 
 /* ---------- Preguntas ---------- */
@@ -1433,7 +1573,7 @@ function irA(t){
  if(t==="juego") ajustarLienzo();
 }
 $$("[data-tab]").forEach(b=>b.addEventListener("click",()=>{irA(b.dataset.tab);window.scrollTo({top:$(".mision").offsetTop-10,behavior:"smooth"})}));
-$$("#filtros button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#filtros button").forEach(x=>x.classList.toggle("on",x===b));if(filtro==="mios"&&!yo){necesitoNombre()}renderLista()});
+$$("#filtros button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$("#filtros button").forEach(x=>x.classList.toggle("on",x===b));renderLista()});
 
 /* ---------- Juego: atrapa los regalos ---------- */
 const lienzo=$("#lienzo"), g2=lienzo.getContext("2d");

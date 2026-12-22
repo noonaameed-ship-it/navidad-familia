@@ -293,6 +293,34 @@ body.grande .as h3{font-size:26px} body.grande .as p,body.grande .as li .txt{fon
 @keyframes volar{0%{left:-280px}25%{transform:translateY(-30px)}50%{transform:translateY(10px)}75%{transform:translateY(-25px)}100%{left:110vw}}
 
 .dock{display:none}
+/* ===== Tarjetas compactas que se abren ===== */
+.tarj{padding:14px 14px 12px;cursor:default;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+@media (hover:hover){.tarj:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 14px 0 rgba(0,0,0,.18)}}
+.tarj .lazo{top:-20px}
+.tj-cab{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-radius:14px;padding:2px;outline:none}
+.tj-cab:focus-visible{box-shadow:0 0 0 3px var(--oro)}
+.tj-info{flex:1;min-width:0}
+.tarj h3{padding-right:0;font-size:21px;margin:0}
+.tu{font-size:11px;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:2px 8px;vertical-align:middle;font-family:"Nunito",sans-serif}
+.tj-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pill{font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px}
+.pill.ok{background:#dcfce7;color:#166534}.pill.no{background:#fff1d6;color:#92400e}.pill.sorp{background:#ede9fe;color:#6d28d9}.pill.preg{background:#e0f2fe;color:#075985}
+.flecha{flex:none;width:36px;height:36px;border-radius:50%;background:#f4ead8;display:grid;place-items:center;font-size:22px;line-height:1;padding-bottom:6px;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),background .2s;color:var(--tinta)}
+.tarj.abierta .flecha{transform:rotate(180deg);padding:6px 0 0;background:var(--oro)}
+.tj-resumen{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;cursor:pointer}
+.op-chip{border-color:#d7263d!important;color:#d7263d!important}
+.tj-cuerpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.tarj.abierta .tj-cuerpo{grid-template-rows:1fr}
+.tj-interior{overflow:hidden;min-height:0}
+.tarj.abierta .tj-interior{padding-top:8px}
+.tarj .deseo{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;transition-delay:0s}
+.tarj.abierta .deseo{opacity:1;transform:none;transition-delay:calc(.08s + var(--k)*.07s)}
+.tarj .deseo .ia{display:none}
+.tarj .deseo.ver-ia .ia{display:flex;animation:entrar .3s ease both}
+.as li .ia{display:none;flex-basis:100%}.as li.ver-ia .ia{display:flex;animation:entrar .3s ease both}
+.ideas-btn{background:#fff7e0;color:#92400e;font-size:12px;padding:6px 10px;box-shadow:none;border:1.5px solid #fde68a}
+.tarj .acciones{margin-top:10px}
+body.grande .pill{font-size:15px}body.grande .tarj h3{font-size:25px}body.grande .ideas-btn{font-size:15px}
 /* ===== Look navideño ===== */
 #splash h1{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;letter-spacing:0;line-height:.95}
 .marca b,.hero h2,.reglas h3,.caja h2,.card h3,.arbol-caja h3,.paso h3,.dlg h3,.aviso-yo b,.arbol-pie{font-family:"Baloo 2","Nunito",sans-serif;letter-spacing:0}
@@ -497,7 +525,7 @@ body.grande .card{animation:none}
   <ol>
    <li><b class="n">1</b><span>Toca tu nombre y crea tu <b>clave secreta de 4 números</b>. No se la digas a nadie 🔒</span></li>
    <li><b class="n">2</b><span>Pon tus <b>3 opciones</b> de regalo con tus tallas.</span></li>
-   <li><b class="n">3</b><span>La página hace el <b>sorteo</b>. Solo tú ves a quién le regalas (y a nadie le toca él mismo) 🤫</span></li>
+   <li><b class="n">3</b><span>Al entrar, la página te <b>sortea a tu amigo secreto</b>. Solo tú lo ves, y a nadie le toca él mismo 🤫</span></li>
    <li><b class="n">4</b><span>Elige <b>1 de sus 3 opciones</b>. Presupuesto: <span class="precio">S/ 20 a S/ 50</span>. Si quieres dar más, ya es cosa tuya 😉</span></li>
   </ol>
   <button class="ayuda-btn" onclick="mostrarGuia(true)">❓ ¿Cómo funciona? Ver la guía</button>
@@ -804,15 +832,20 @@ function rpcLocal(fn,a){
  const verif=(p,c)=>{ const x=st.claves[p]; if(!x) return "sin_clave"; if(x.intentos>=8) return "bloqueada"; if(x.pin===c){x.intentos=0;guarda();return "ok"} x.intentos++; guarda(); return "mal" };
  if(fn==="crear_clave"){ if(!/^[0-9]{4}$/.test(a.p_clave||"")) return "formato"; if(st.claves[a.p_persona]) return "ya_tiene"; st.claves[a.p_persona]={pin:a.p_clave,intentos:0}; guarda(); const p=db.personas.find(x=>x.id===a.p_persona); if(p){p.con_clave=true; local.put(db)} return "ok" }
  if(fn==="verificar_clave") return verif(a.p_persona,a.p_clave);
- if(fn==="mi_sorteo"){ const v=verif(a.p_persona,a.p_clave); if(v!=="ok") return {error:v}; const x=st.sorteo[a.p_persona]; return x?{hecho:true,recibe:x.recibe,deseo:x.deseo}:{hecho:Object.keys(st.sorteo).length>0,recibe:null,deseo:null} }
+ if(fn==="mi_sorteo"){ const v=verif(a.p_persona,a.p_clave); if(v!=="ok") return {error:v}; let x=st.sorteo[a.p_persona]; if(x) return {hecho:true,recibe:x.recibe,deseo:x.deseo};
+  if(db.personas.length<TOTAL_FAMILIA) return {hecho:false,recibe:null,deseo:null};
+  const ids=db.personas.map(p=>p.id), tomados=Object.values(st.sorteo).map(y=>y.recibe), disp=ids.filter(i=>i!==a.p_persona&&!tomados.includes(i)), pend=ids.filter(i=>!st.sorteo[i]);
+  let e=null; if(pend.length===2){ const otro=pend.find(i=>i!==a.p_persona); if(disp.includes(otro)) e=otro } if(!e) e=disp[Math.floor(Math.random()*disp.length)];
+  st.sorteo[a.p_persona]={recibe:e,deseo:null}; guarda(); return {hecho:true,recibe:e,deseo:null} }
  if(fn==="elegir_regalo"){ const v=verif(a.p_persona,a.p_clave); if(v!=="ok") return {error:v}; const x=st.sorteo[a.p_persona]; if(!x) return {error:"sin_sorteo"}; if(a.p_deseo && !db.deseos.some(d=>d.id===a.p_deseo&&d.persona_id===x.recibe)) return {error:"no_es_tu_persona"}; db.deseos.forEach(d=>{ if(d.persona_id===x.recibe) d.reservado_por="" }); if(a.p_deseo) db.deseos.find(d=>d.id===a.p_deseo).reservado_por="🎁"; x.deseo=a.p_deseo; guarda(); local.put(db); return {ok:true,deseo:a.p_deseo} }
- if(fn==="estado_sorteo") return {hecho:Object.keys(st.sorteo).length>0,participantes:db.personas.length,con_clave:Object.keys(st.claves).length,eligieron:Object.values(st.sorteo).filter(x=>x.deseo).length};
+ if(fn==="estado_sorteo") return {hecho:db.personas.length>=TOTAL_FAMILIA,participantes:db.personas.length,con_clave:Object.keys(st.claves).length,eligieron:Object.values(st.sorteo).filter(x=>x.deseo).length};
  if(fn==="hacer_sorteo"){ const ids=db.personas.map(p=>p.id).sort(()=>Math.random()-.5); st.sorteo={}; ids.forEach((id,i)=>st.sorteo[id]={recibe:ids[(i+1)%ids.length],deseo:null}); db.deseos.forEach(d=>d.reservado_por=""); guarda(); local.put(db); return "ok" }
  return null;
 }
 if(!ONLINE) window.sorteoDePrueba=()=>{ rpcLocal("hacer_sorteo",{}); MIS=null; cargar(true).then(()=>{firma="";cargar(true)}) };
 // Versión de la página: al cambiarla, todos empiezan de cero (se olvida quién eras en este celular)
-const VERSION_PAGINA="2026-12-22-sorteo";
+const VERSION_PAGINA="2026-12-22-sorteo";  // cambiarla = todos vuelven a entrar desde cero
+const VERSION_CODIGO="2026-12-22-al-entrar";  // cambiarla = las pantallas abiertas se actualizan solas (sin borrar a nadie)
 if(localStorage.getItem("panes_version")!==VERSION_PAGINA){
  ["panes_yo","panes_yo_id","navidad_yo","panes_guia","panes_db"].forEach(k=>localStorage.removeItem(k));
  Object.keys(localStorage).filter(k=>k.startsWith("panes_visto_")).forEach(k=>localStorage.removeItem(k));
@@ -835,9 +868,9 @@ let faltanTablas=false;
 async function cargarSorteo(){
  try{
   const e=await api.rpc("estado_sorteo"); if(e&&!e.falta_sql) ESTADO=e; else if(e&&e.falta_sql) ESTADO.falta_sql=true;
-  if(yoId && claveDe(yoId) && ESTADO.hecho && (!MIS||!MIS.hecho||MIS.pid!==yoId)){
+  if(yoId && claveDe(yoId) && ESTADO.hecho && (!MIS||(!MIS.recibe&&!MIS.error)||MIS.pid!==yoId)){
    const m=await api.rpc("mi_sorteo",{p_persona:yoId,p_clave:claveDe(yoId)});
-   if(m&&m.error){ if(m.error==="mal"||m.error==="sin_clave"){ localStorage.removeItem("panes_clave_"+yoId) } MIS=null }
+   if(m&&m.error){ if(m.error==="mal"||m.error==="sin_clave"){ localStorage.removeItem("panes_clave_"+yoId) } MIS=m.error==="no_participa"?{error:"no_participa",pid:yoId}:null }
    else if(m) MIS={...m,pid:yoId};
   }
  }catch(e){console.error(e)}
@@ -1011,12 +1044,13 @@ function renderPanel(){
  else if(!yoP) h=`<div class="as"><span class="sobre" onclick="abrirRegistro()">💌</span><h3>¿A quién le regalas?</h3><p>Primero dinos quién eres. Toca tu nombre y escribe tu clave.</p><button class="b-oro grande-btn" onclick="abrirRegistro()">👋 Entrar con mi nombre</button></div>`;
  else if(!claveDe(yoId)) h=`<div class="as"><span class="sobre">🔒</span><h3>${esc(yoP.nombre)}, ${yoP.con_clave?"escribe tu clave":"crea tu clave secreta"}</h3><p>${yoP.con_clave?"Para ver a quién le regalas necesitas tu clave de 4 números.":"Son 4 números que solo tú sabes. Con ella verás a quién le regalas."}</p><button class="b-oro grande-btn" onclick="pedirClave('${yoId}')">🔒 ${yoP.con_clave?"Escribir mi clave":"Crear mi clave"}</button></div>`;
  else if(!ESTADO.hecho){ const pc=Math.round(100*(ESTADO.con_clave||0)/TOTAL_FAMILIA);
-  h=`<div class="as"><span class="sobre">⏳</span><h3>El sorteo todavía no se hace</h3><p>Se hará cuando estemos todos. Ya entraron con su clave <b>${ESTADO.con_clave||0} de ${TOTAL_FAMILIA}</b>${faltan?` y faltan <b>${faltan}</b> por registrarse`:""}.</p><div class="barra-s"><i style="width:${pc}%"></i></div><p class="chico">Mientras tanto, revisa que tu tarjeta tenga tus 3 opciones y tus tallas 👇</p></div>`; }
- else if(!MIS||!MIS.recibe) h=`<div class="as"><span class="sobre">💌</span><h3>¡Ya se hizo el sorteo!</h3><p>Cargando tu resultado…</p></div>`;
+  h=`<div class="as"><span class="sobre">⏳</span><h3>Falta que se registren todos</h3><p>El sorteo empieza cuando estemos los ${TOTAL_FAMILIA}. Faltan <b>${faltan}</b> por registrarse.</p><div class="barra-s"><i style="width:${Math.round(100*S.personas.length/TOTAL_FAMILIA)}%"></i></div><p class="chico">Mientras tanto, revisa que tu tarjeta tenga tus 3 opciones y tus tallas 👇</p></div>`; }
+ else if(MIS&&MIS.error==="no_participa") h=`<div class="as"><span class="sobre">🙈</span><h3>No estás en este sorteo</h3><p>Te registraste después de que empezó. Avísale al organizador.</p></div>`;
+ else if(!MIS||!MIS.recibe) h=`<div class="as"><span class="sobre">🎲</span><h3>Preparando tu sorteo…</h3><p>Un momento 🙏</p></div>`;
  else {
   const p=S.personas.find(x=>x.id===MIS.recibe), visto=localStorage.getItem("panes_visto_"+yoId);
   if(!p) h=`<div class="as"><h3>💌 Tu amigo secreto</h3><p>Cargando…</p></div>`;
-  else if(!visto) h=`<div class="as"><span class="sobre" onclick="revelar()">💌</span><h3>¡Ya se hizo el sorteo!</h3><p>Asegúrate de que nadie esté mirando tu pantalla 👀</p><button class="b-rojo grande-btn" onclick="revelar()">🎁 Descubrir a quién le regalo</button></div>`;
+  else if(!visto) h=`<div class="as"><span class="sobre" onclick="revelar()">💌</span><h3>¡Tu sorteo está listo!</h3><p>Asegúrate de que nadie esté mirando tu pantalla 👀</p><button class="b-rojo grande-btn" onclick="revelar()">🎁 Descubrir a quién le regalo</button></div>`;
   else if(!panelAbierto) h=`<div class="as"><h3>🎁 Tu amigo secreto</h3><p class="chico">Está oculto por si alguien mira tu pantalla 🤫</p><button class="b-oro grande-btn" onclick="panelAbierto=true;renderPanel()">👀 Ver a quién le regalo</button>${MIS.deseo?`<p class="chico" style="margin-top:8px">✅ Ya elegiste su regalo</p>`:`<p class="chico" style="margin-top:8px;color:var(--rojo);font-weight:800">⚠️ Todavía no eliges su regalo</p>`}</div>`;
   else {
    const ds=S.deseos.filter(d=>d.persona_id===p.id), tallas=(p.tallas||"").split(",").map(t=>t.trim()).filter(Boolean);
@@ -1025,7 +1059,7 @@ function renderPanel(){
     ${tallas.length?`<div class="tallas" style="justify-content:center">${tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join("")}</div>`:`<p class="chico">Todavía no puso sus tallas</p>`}
     ${p.nota?`<p class="chico"><i>${esc(p.nota)}</i></p>`:""}
     <p><b>${MIS.deseo?"✅ Elegiste:":"👇 Elige 1 de sus opciones"}</b> <span class="chico">(S/ 20 a S/ 50)</span></p>
-    <ul>${ds.length?ds.map((d,k)=>`<li class="${MIS.deseo===d.id?"elegido":""}"><span class="op">${k+1}</span><div class="txt">${esc(d.texto)}${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}</div>${MIS.deseo===d.id?`<b style="color:#16a34a">✅ Elegido</b>`:`<button class="mini b-rojo" onclick="elegir('${d.id}')">🎁 Elijo este</button>`}${!urlOk(d.foto_url)?tarjetaIA(d):`<img class="ref" src="${esc(d.foto_url)}" data-zoom alt="">`}</li>`).join(""):`<li><div class="txt">Todavía no puso sus opciones. Vuelve más tarde 🙏</div></li>`}</ul>
+    <ul>${ds.length?ds.map((d,k)=>`<li class="${MIS.deseo===d.id?"elegido":""}"><span class="op">${k+1}</span><div class="txt">${esc(d.texto)}${d.detalle?`<span class="det">${esc(d.detalle)}</span>`:""}</div>${MIS.deseo===d.id?`<b style="color:#16a34a">✅ Elegido</b>`:`<button class="mini b-rojo" onclick="elegir('${d.id}')">🎁 Elijo este</button>`}${!urlOk(d.foto_url)?`<button class="ideas-btn">💡 Ideas</button>${tarjetaIA(d)}`:`<img class="ref" src="${esc(d.foto_url)}" data-zoom alt="">`}</li>`).join(""):`<li><div class="txt">Todavía no puso sus opciones. Vuelve más tarde 🙏</div></li>`}</ul>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${MIS.deseo?`<button class="mini b-gris" onclick="elegir(null)">↩️ Cambiar de opción</button>`:""}<button class="mini b-gris" onclick="leer('${p.id}')">🔈 Escuchar</button><button class="mini b-gris" onclick="panelAbierto=false;renderPanel()">🙈 Ocultar</button></div></div>`;
   }
  }
@@ -1132,6 +1166,7 @@ function render(){
  const sinMi = yo && !S.deseos.some(d=>d.reservado_por===yo);
  $$('[data-tab="lista"]').forEach(b=>{b.querySelector(".punto")?.remove(); if(sinMi) b.insertAdjacentHTML("beforeend",'<i class="punto"></i>')});
 }
+const ABIERTAS=new Set();
 function renderLista(){
  const f=$("#buscar").value.trim().toLowerCase();
  const g=$("#grid"); g.innerHTML=""; let i=0;
@@ -1144,54 +1179,68 @@ function renderLista(){
   if(filtro==="sin" && reservado) continue;
   if(filtro==="preg" && !qs.some(q=>!q.respuesta)) continue;
   const tallas=(p.tallas||"").split(",").map(t=>t.trim()).filter(Boolean);
-  const mioAqui=reservado && reservado.reservado_por===yo;
-  const c=document.createElement("div"); c.className="card"; c.style.setProperty("--i",i++); c.dataset.id=p.id;
-  const sello = esEl?`<div class="sello" style="color:#6d28d9;border-color:#6d28d9">🤫 Sorpresa</div>`:`<div class="sello ${reservado?"si":"no"}">${reservado?"Misión cumplida":"Sin regalo"}</div>`;
-  let cabecera="";
-  if(esEl) cabecera=`<div class="sorpresa">🤫 Esta es tu tarjeta. Lo que te van a regalar es sorpresa.</div>`;
-  else if(reservado) cabecera=`<div class="ok-regalo">✅ ${esc(p.nombre)} ya tiene su regalo elegido</div>`;
+  const abierta=ABIERTAS.has(p.id) || (esEl && !ABIERTAS.has("cerrada:"+p.id)) || !!f;
+  const sinResp=qs.filter(q=>!q.respuesta).length;
+  const estado = esEl?`<span class="pill sorp">🤫 Sorpresa</span>`:reservado?`<span class="pill ok">✅ Ya tiene regalo</span>`:`<span class="pill no">🎁 Esperando</span>`;
+  const c=document.createElement("div"); c.className="card tarj"+(abierta?" abierta":""); c.style.setProperty("--i",i++); c.dataset.id=p.id;
   c.innerHTML=`
    <div class="lazo">${lazoSVG(esMujer(p))}</div>
-   <div class="exp"><span>EXPEDIENTE #${String(S.personas.indexOf(p)+1).padStart(3,"0")}</span></div>
-   ${sello}
-   <div class="cab">
+   <div class="tj-cab" role="button" tabindex="0" aria-expanded="${abierta}">
     <div class="avatar" data-p="${p.id}" title="Tócame">
      <div class="cara">${urlOk(p.foto_url)?`<img src="${esc(p.foto_url)}" alt="">`:esc(p.emoji||"🎁")}</div>
      <div class="gorro">🎅</div>
      ${esEl?`<div class="cam" title="Cambiar mi foto">📷</div>`:""}
     </div>
-    <h3>${esc(p.nombre)}<small>${ds.length} opci${ds.length===1?"ón":"ones"}${esEl?" · ¡eres tú! 👋":""}</small></h3>
+    <div class="tj-info">
+     <h3>${esc(p.nombre)}${esEl?` <span class="tu">tú</span>`:""}</h3>
+     <div class="tj-meta">${estado}${sinResp?`<span class="pill preg">❓ ${sinResp}</span>`:""}</div>
+    </div>
+    <span class="flecha" aria-hidden="true">⌄</span>
    </div>
-   <div class="tallas">${tallas.length?tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join(""):`<span class="chip falta">📏 ¡Faltan tallas!</span>`}</div>
-   ${p.nota?`<div class="nota">${esc(p.nota)}</div>`:""}
-   ${cabecera}
-   ${ds.length?`<div class="elige"><span>${esEl?"Tus opciones:":"Sus opciones:"}</span><button class="leer" onclick="leer('${p.id}')">🔈 Escuchar</button></div>`:""}
-   <ul class="deseos">${ds.length?ds.map((d,k)=>itemDeseo(d,p,k,reservado,esEl)).join(""):`<div class="vacio">Todavía no pone sus opciones 🙄</div>`}</ul>
-   ${qs.length?`<div class="pregs">${qs.map(q=>`<div class="preg"><b>${esc(q.autor)}:</b> ${esc(q.texto)}${q.respuesta?`<span class="r">↳ ${esc(q.respuesta)}</span>`:` <button class="mini b-gris" onclick="responder('${q.id}')">Responder</button>`}</div>`).join("")}</div>`:""}
-   <div class="acciones">
-    <button class="mini b-verde" onclick="abrirDeseo('${p.id}')">➕ Opción</button>
-    <button class="mini b-gris" onclick="preguntar('${p.id}')">❓ Preguntar</button>
-    <button class="mini b-gris" onclick="abrirWizard('${p.id}')">✏️ Editar</button>
-   </div>`;
+   <div class="tj-resumen">
+    ${tallas.length?tallas.map(t=>`<span class="chip">📏 ${esc(t)}</span>`).join(""):`<span class="chip falta">📏 Faltan tallas</span>`}
+    ${ds.length?`<span class="chip op-chip">🎁 ${ds.length} opci${ds.length===1?"ón":"ones"}</span>`:`<span class="chip falta">🎁 Sin opciones</span>`}
+   </div>
+   <div class="tj-cuerpo"><div class="tj-interior">
+    ${esEl?`<div class="sorpresa">🤫 Esta es tu tarjeta. Lo que te van a regalar es sorpresa.</div>`:""}
+    ${p.nota?`<div class="nota">💬 ${esc(p.nota)}</div>`:""}
+    ${ds.length?`<div class="elige"><span>${esEl?"Tus opciones":"Sus opciones"}</span><button class="leer" onclick="leer('${p.id}')">🔈 Escuchar</button></div>`:""}
+    <ul class="deseos">${ds.length?ds.map((d,k)=>itemDeseo(d,p,k,reservado,esEl)).join(""):`<div class="vacio">Todavía no pone sus opciones 🙄</div>`}</ul>
+    ${qs.length?`<div class="pregs">${qs.map(q=>`<div class="preg"><b>${esc(q.autor)}:</b> ${esc(q.texto)}${q.respuesta?`<span class="r">↳ ${esc(q.respuesta)}</span>`:` <button class="mini b-gris" onclick="responder('${q.id}')">Responder</button>`}</div>`).join("")}</div>`:""}
+    <div class="acciones">
+     <button class="mini b-verde" onclick="abrirDeseo('${p.id}')">➕ Opción</button>
+     <button class="mini b-gris" onclick="preguntar('${p.id}')">❓ Preguntar</button>
+     <button class="mini b-gris" onclick="abrirWizard('${p.id}')">✏️ Editar</button>
+    </div>
+   </div></div>`;
   g.appendChild(c);
  }
  const faltan=TOTAL_FAMILIA-S.personas.length;
  if(!f && filtro==="todos" && faltan>0){
   const v=document.createElement("div"); v.className="fantasma"; v.style.setProperty("--i",i++);
-  v.innerHTML=`<div class="fantasmas">${Array.from({length:faltan},(_,k)=>`<span style="animation-delay:${k*-.3}s">👻</span>`).join("")}</div><b style="font-size:19px">¡Faltan ${faltan} agentes!</b><div style="font-size:14.5px;opacity:.95;margin:4px 0 12px">¿No sales en la lista? Te ayudo paso a paso</div><span class="b-oro" style="padding:12px 20px;border-radius:99px;font-weight:800;font-size:16px">🙋 Registrarme</span>`;
+  v.innerHTML=`<div class="fantasmas">${Array.from({length:faltan},(_,k)=>`<span style="animation-delay:${k*-.3}s">👻</span>`).join("")}</div><b style="font-size:19px">¡Faltan ${faltan}!</b><div style="font-size:14.5px;opacity:.95;margin:4px 0 12px">¿No sales en la lista? Te ayudo paso a paso</div><span class="b-oro" style="padding:12px 20px;border-radius:99px;font-weight:800;font-size:16px">🙋 Registrarme</span>`;
   v.onclick=()=>abrirWizard(); g.appendChild(v);
  }
  if(!g.children.length) g.innerHTML=`<div class="vacio" style="background:var(--papel);grid-column:1/-1">Nada por aquí 🤷</div>`;
 }
+function alternarTarjeta(c){
+ const id=c.dataset.id, abrir=!c.classList.contains("abierta");
+ c.classList.toggle("abierta",abrir); c.querySelector(".tj-cab").setAttribute("aria-expanded",abrir);
+ if(abrir){ ABIERTAS.add(id); ABIERTAS.delete("cerrada:"+id); sonar("pop") } else { ABIERTAS.delete(id); ABIERTAS.add("cerrada:"+id); sonar("click") }
+}
+document.addEventListener("click",e=>{
+ const cab=e.target.closest(".tj-cab"); if(cab && !e.target.closest(".avatar")) alternarTarjeta(cab.closest(".tarj"));
+ const res=e.target.closest(".tj-resumen"); if(res){ const c=res.closest(".tarj"); if(!c.classList.contains("abierta")) alternarTarjeta(c) }
+ const ide=e.target.closest(".ideas-btn"); if(ide){ const li=ide.closest("li"); li.classList.toggle("ver-ia"); ide.textContent=li.classList.contains("ver-ia")?"✖ Ocultar ideas":"💡 Ideas"; sonar("pop") }
+});
+document.addEventListener("keydown",e=>{ const cab=e.target.closest&&e.target.closest(".tj-cab"); if(cab&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); alternarTarjeta(cab.closest(".tarj")) } });
 function itemDeseo(d,p,k,reservado,esEl){
  const tieneFoto=urlOk(d.foto_url);
  const det=d.detalle?`<span class="det">${esc(d.detalle)}</span>`:"";
  const img=tieneFoto?`<img class="ref" src="${esc(d.foto_url)}" alt="Foto de referencia" data-zoom>`:"";
- if(esEl){ // el festejado no ve si ya le eligieron algo
-  return `<li class="deseo"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${img}</div><div class="col"><button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button></div></li>`;
- }
- const esta=!!d.reservado_por;
- return `<li class="deseo ${esta?"reservado":""} ${reservado&&!esta?"bloq":""}"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${esta?`<span class="estado">✅ Elegido por su amigo secreto</span>`:""}${img}</div>${!tieneFoto&&!reservado?tarjetaIA(d):""}</li>`;
+ const borrar=esEl?`<button class="x" title="Borrar" onclick="borrarDeseo('${d.id}')">✕</button>`:"";
+ const ideas=!tieneFoto&&!esEl&&!reservado;
+ return `<li class="deseo" style="--k:${k}"><span class="op">${k+1}</span><div class="txt"><span class="t">${esc(d.texto)}</span>${det}${img}</div><div class="col">${ideas?`<button class="ideas-btn">💡 Ideas</button>`:""}${borrar}</div>${ideas?tarjetaIA(d):""}</li>`;
 }
 function renderAviso(){
  const yoP=S.personas.find(p=>p.nombre===yo), box=$("#avisoYo");
@@ -1363,7 +1412,7 @@ const GUIA=[
  ["🎄","¡Bienvenido!","Esta página es para el <b>amigo secreto</b> de la familia. Te explico cómo usarla en 3 pasos muy fáciles."],
  ["🔒","Paso 1: tu clave","Toca tu nombre y crea una <b>clave de 4 números</b>. Anótala y <b>no se la digas a nadie</b>: con ella ves a quién le regalas."],
  ["📝","Paso 2: tu tarjeta","Revisa que tu tarjeta tenga <b>tus 3 opciones</b> y <b>tus tallas</b>. Si te falta algo, toca el botón amarillo <b>«Completar»</b>."],
- ["💌","Paso 3: tu amigo secreto","Cuando se haga el sorteo, arriba aparece <b>«Descubrir a quién le regalo»</b>. Lo tocas, ves a tu persona y eliges <b>1 de sus 3 opciones</b> (S/ 20 a S/ 50)."],
+ ["💌","Paso 3: tu amigo secreto","Arriba aparece <b>«Descubrir a quién le regalo»</b>. Al tocarlo, la página te sortea a alguien en ese momento. Eliges <b>1 de sus 3 opciones</b> (S/ 20 a S/ 50)."],
  ["🤫","Todo es secreto","Nadie más ve a quién le regalas, y a nadie le toca él mismo. Lo que te regalan <b>a ti</b> es sorpresa.<br>Si te pierdes, toca <b>«¿Cómo funciona?»</b>."]
 ];
 let gPaso=0;
@@ -1699,7 +1748,7 @@ if(sessionStorage.getItem("panes_visto")){ $("#splash").classList.add("fuera") }
 if(ONLINE) setInterval(()=>{ if(!document.querySelector("dialog[open]") && !J) cargar(true) },10000);
 setInterval(()=>{ if(Math.random()<.5 && !document.querySelector("dialog[open]") && !J) decir(azar(DICHOS)) },40000);
 setInterval(trineo,60000);
-if(location.protocol.startsWith("http")) setInterval(async()=>{ try{ const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/VERSION_PAGINA="([^"]+)"/); if(m && m[1]!==VERSION_PAGINA && !document.querySelector("dialog[open]")){ toast("🔄 Hay una versión nueva, actualizando…"); setTimeout(()=>location.reload(),1500) } }catch(e){} },180000);
+if(location.protocol.startsWith("http")) setInterval(async()=>{ try{ const t=await (await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/VERSION_CODIGO="([^"]+)"/); if(m && m[1]!==VERSION_CODIGO && !document.querySelector("dialog[open]")){ toast("🔄 Hay una versión nueva, actualizando…"); setTimeout(()=>location.reload(),1500) } }catch(e){} },180000);
 </script>
 </body>
 </html>
